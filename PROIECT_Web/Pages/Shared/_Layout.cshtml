@@ -1,0 +1,412 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - PROIECT_Web</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/PROIECT_Web.styles.css" asp-append-version="true" />
+
+
+    <style>
+        :root {
+            --culoare1: #A6F0D5;
+            --culoare2: #56C3F0;
+            --culoare3: #187E4D;
+            --culoare4: #D99ABF;
+            --culoare5: #2E4A99;
+            --culoare6: #7699f8;
+            --culoare7: #132b6f;
+            --culoare-inchisa: #66A637;
+            --culoare-deschisa: #DBFFC4;
+            --culoare-text: #5B004E;
+            --culoare-text-selectat: #6ECECB;
+            --culoare-text-deschis: #e2abda;
+            --spatiere: 100px;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--culoare-deschisa);
+            color: var(--culoare-text);
+            padding-left: var(--spatiere);
+            padding-right: var(--spatiere);
+        }
+
+        main {
+            flex: 1;
+        }
+
+        h1, h2, h3, h4 {
+            color: var(--culoare-text);
+            font-weight: 700;
+        }
+
+        a {
+            color: var(--culoare5);
+            text-decoration: none;
+        }
+
+            a:hover {
+                color: var(--culoare-text-selectat);
+                text-decoration: underline;
+            }
+
+        .custom-card {
+            background-color: white;
+            color: var(--culoare-text);
+            border-left: 5px solid var(--culoare3);
+            border-radius: 1rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            padding: 1rem 2rem;
+        }
+
+        .btn-favorite-retete, .btn-favorite-lectii {
+            padding: 0.6rem 1.8rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            transition: 0.3s ease;
+        }
+
+        .btn-favorite-retete {
+            background-color: var(--culoare3);
+            color: white;
+        }
+
+            .btn-favorite-retete:hover {
+                background-color: var(--culoare1);
+                color: var(--culoare-text);
+            }
+
+        .btn-favorite-lectii {
+            background-color: var(--culoare4);
+            color: white;
+        }
+
+            .btn-favorite-lectii:hover {
+                background-color: var(--culoare2);
+                color: var(--culoare7);
+            }
+
+        .navbar {
+            background-color: var(--culoare1);
+            border-bottom: 2px solid var(--culoare3);
+        }
+
+        .navbar-brand, .navbar-nav .nav-link {
+            color: var(--culoare-text);
+            font-weight: 600;
+        }
+
+            .navbar-nav .nav-link:hover {
+                color: var(--culoare5);
+            }
+
+        footer {
+            background-color: var(--culoare1);
+            color: var(--culoare-text);
+            text-align: center;
+            padding: 1rem 0;
+            border-top: 1px solid var(--culoare3);
+        }
+        /* Bula individuală de comentariu */
+        .comment-box {
+            background-color: #ffffff;
+            border-radius: 12px;
+            padding: 1rem 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            animation: fadeSlideIn 0.4s ease-in-out;
+            transition: transform 0.3s;
+        }
+
+            .comment-box:hover {
+                transform: scale(1.02);
+            }
+
+        /* Nume + data */
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .comment-author {
+            font-weight: bold;
+            color: var(--culoare-text);
+        }
+
+        .comment-date {
+            color: gray;
+            font-style: italic;
+        }
+
+        /* DARK MODE */
+        .dark-mode .comment-box {
+            background-color: #2c2c2c;
+            color: #f0ead6;
+            box-shadow: 0 2px 10px rgba(255, 255, 255, 0.05);
+        }
+
+        .dark-mode .comment-author {
+            color: #a0c4ff;
+        }
+
+        .dark-mode .comment-date {
+            color: #cccccc;
+        }
+
+
+        /* === DARK MODE GLOBAL === */
+        body.dark-mode {
+            background-color: #1e1e1e;
+            color: #f0ead6;
+        }
+
+        /* NAVBAR + FOOTER */
+        .dark-mode .navbar {
+            background-color: #2c2c2c;
+            border-bottom: 2px solid #4ecca3;
+        }
+
+        .dark-mode .navbar-brand,
+        .dark-mode .nav-link {
+            color: #ffffff;
+        }
+
+            .dark-mode .nav-link:hover {
+                color: #9be3d3;
+            }
+
+        .dark-mode footer {
+            background-color: #2c2c2c;
+            color: #cccccc;
+            border-top: 1px solid #4ecca3;
+        }
+
+        /* CARDURI + CONTINUT */
+        .dark-mode .card,
+        .dark-mode .card-body,
+        .dark-mode .custom-card {
+            background-color: #2c2c2c !important;
+            color: #fefae0;
+            border: 1px solid #4ecca3;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.08);
+        }
+
+        .dark-mode h1,
+        .dark-mode h2,
+        .dark-mode h3,
+        .dark-mode h4,
+        .dark-mode strong {
+            color: #fefae0;
+        }
+
+        .dark-mode .card-body ul li,
+        .dark-mode .card-body p,
+        .dark-mode p,
+        .dark-mode .text-muted,
+        .dark-mode small {
+            color: #ddd;
+        }
+
+        .dark-mode .bg-light {
+            background-color: #333 !important;
+            color: #fefae0;
+        }
+
+        /* TITLU RETETA PERSONALIZAT */
+        .recipe-title {
+            color: var(--culoare5);
+        }
+
+        .dark-mode .recipe-title {
+            color: #a0c4ff;
+        }
+
+        /* COMENTARII */
+        .dark-mode .card-rating {
+            background-color: #1e1e1e;
+            border: 1px solid #4ecca3;
+            box-shadow: 0 0 6px rgba(255, 255, 255, 0.05);
+            color: #f0ead6;
+        }
+
+        /* BUTOANE */
+        .dark-mode .btn-primary {
+            background-color: #4ecca3;
+            border-color: #4ecca3;
+            color: #1e1e1e;
+        }
+
+            .dark-mode .btn-primary:hover {
+                background-color: #2ab79f;
+                border-color: #2ab79f;
+            }
+
+        .dark-mode .btn-outline-primary {
+            border-color: #4ecca3;
+            color: #4ecca3;
+        }
+
+            .dark-mode .btn-outline-primary:hover {
+                background-color: #4ecca3;
+                color: #1e1e1e;
+            }
+
+        .dark-mode .btn-danger {
+            background-color: #f94144;
+            border-color: #f94144;
+            color: white;
+        }
+
+            .dark-mode .btn-danger:hover {
+                background-color: #e63946;
+                border-color: #e63946;
+            }
+
+        .dark-mode .btn-link {
+            color: #80c7f2;
+        }
+
+            .dark-mode .btn-link:hover {
+                color: #fcbf49;
+                text-decoration: underline;
+            }
+
+        .dark-mode .btn-favorite-retete {
+            background-color: #4ecca3;
+            color: #1e1e1e;
+        }
+
+            .dark-mode .btn-favorite-retete:hover {
+                background-color: #3ab793;
+            }
+
+        .dark-mode .btn-favorite-lectii {
+            background-color: #f4a261;
+            color: #1e1e1e;
+        }
+
+            .dark-mode .btn-favorite-lectii:hover {
+                background-color: #e76f51;
+            }
+
+        /* FORMULARE */
+        .dark-mode .form-control,
+        .dark-mode .form-select {
+            background-color: #1e1e1e;
+            color: #fefae0;
+            border: 1px solid #4ecca3;
+        }
+
+
+    </style>
+</head>
+<body>
+    <header>
+        <!-- Navbar here (nemodificat) -->
+        <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm">
+            <div class="container">
+                <a class="navbar-brand" asp-page="/Index">PROIECT_Web</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                        aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <button id="toggleTheme" class="btn btn-sm btn-outline-secondary ms-2">🌓</button>
+
+
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-page="/Index">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-page="/Retete/Index">Rețete</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-page="/Lectii/Index">Lecții</a>
+                        </li>
+                        @if (User.Identity != null && User.Identity.IsAuthenticated)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-page="/FavoritePages/Index">Favorite</a>
+                            </li>
+                        }
+                    </ul>
+
+                    <ul class="navbar-nav">
+                        @if (User.Identity?.IsAuthenticated ?? false)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Manage/Index">Cont</a>
+                            </li>
+                            <li class="nav-item">
+                                <form class="form-inline" asp-area="Identity" asp-page="/Account/Logout" method="post" id="logoutForm">
+                                    <button type="submit" class="nav-link btn btn-link text-dark">Logout</button>
+                                </form>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Login">Login</a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+    </header>
+
+    <main class="container py-4">
+        @RenderBody()
+    </main>
+
+    <footer class="mt-auto">
+        <div class="container">
+            &copy; 2025 - PROIECT_Web - <a asp-page="/Privacy" class="text-muted">Privacy</a>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+    <script>
+        const toggleButton = document.getElementById('toggleTheme');
+        const body = document.body;
+
+        function applyTheme(theme) {
+            if (theme === 'dark') {
+                body.classList.add('dark-mode');
+            } else {
+                body.classList.remove('dark-mode');
+            }
+        }
+
+        toggleButton.addEventListener('click', () => {
+            const isDark = body.classList.toggle('dark-mode');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        });
+
+        // Load saved theme
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) {
+            applyTheme(savedTheme);
+        }
+    </script>
+
+</body>
+</html>

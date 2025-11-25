@@ -1,0 +1,59 @@
+﻿@page
+@model PROIECT_Web.Pages.Retete.EditModel
+
+@{
+    ViewData["Title"] = "Edit";
+    Layout = "~/Pages/Shared/_Layout.cshtml";
+}
+
+<h1>Edit</h1>
+
+<h4>Reteta</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Reteta.Id" />
+            <div class="form-group">
+                <span class="text-danger">*</span>
+                <label asp-for="Reteta.Titlu" class="control-label"></label>
+                <input asp-for="Reteta.Titlu" class="form-control" />
+                <span asp-validation-for="Reteta.Titlu" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <span class="text-danger">*</span>
+                <label asp-for="Reteta.Ingrediente" class="control-label"></label>
+                <input asp-for="Reteta.Ingrediente" class="form-control" />
+                <span asp-validation-for="Reteta.Ingrediente" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <span class="text-danger">*</span>
+                <label asp-for="Reteta.Instructiuni" class="control-label"></label>
+                <input asp-for="Reteta.Instructiuni" class="form-control" />
+                <span asp-validation-for="Reteta.Instructiuni" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label for="CategoriiSelectate">Categorii</label>
+                <select asp-for="CategoriiSelectate" asp-items="Model.CategoriiDisponibile" multiple class="form-control"></select>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Reteta.DataPublicare" class="control-label"></label>
+                <input asp-for="Reteta.DataPublicare" class="form-control" />
+                <span asp-validation-for="Reteta.DataPublicare" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="./Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

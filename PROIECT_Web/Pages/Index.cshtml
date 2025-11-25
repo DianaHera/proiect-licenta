@@ -1,0 +1,41 @@
+﻿@page
+@model PROIECT_Web.Pages.IndexModel
+@{
+    ViewData["Title"] = "Acasă";
+    Layout = "_Layout";
+}
+
+<div class="custom-card about-me-section">
+    <div class="row align-items-center">
+        <div class="col-md-4 text-center">
+            <img src="~/DSC_0492.JPG" alt="Poza cu mine, creatoarea" class="img-fluid rounded-circle my-photo">
+        </div>
+        <div class="col-md-8">
+            <h2>Bun venit în universul meu culinar!</h2>
+            <p>
+                Salut! Eu sunt Diana, creatoarea acestui spațiu digital unde gătitul e o joacă, iar aromele spun povești. Sunt o fire creativă și amuzantă, iar pasiunea mea pentru bucătărie a înflorit acum aproximativ cinci ani, odată cu decizia de a deveni vegetariană. A fost momentul în care am descoperit o lume întreagă de gusturi, texturi și posibilități, transformând bucătăria în locul meu de joacă preferat.
+            </p>
+            <p>
+                Petrec ore întregi învățând, experimentând și creând rețete noi, transformând ingrediente simple în experiențe culinare memorabile. Sper ca aici să găsești inspirație, bucurie și, desigur, o mulțime de idei delicioase pentru mesele tale!
+            </p>
+        </div>
+    </div>
+</div>
+<h1>Găsește rețete folosind ingrediente</h1>
+
+<form method="post" class="mb-4">
+    <label for="Ingrediente" class="form-label">Introdu ingrediente (separate prin virgulă):</label>
+    <input type="text" id="Ingrediente" class="form-control" placeholder="ex: ceapă, tofu, roșii" asp-for="Ingrediente" required />
+    <button type="submit" class="btn btn-primary mt-2">Găsește rețete</button>
+</form>
+
+@if (!string.IsNullOrEmpty(Model.RaspunsAI))
+{
+    <h3>Sugestii AI:</h3>
+    <pre>@Model.RaspunsAI</pre>
+    // Sau dacă vrei să-l spargi în HTML:
+    // foreach (var line in Model.RaspunsAI.Split(new[] { '\n' }, StringSplitOptions.RemoveEmptyEntries))
+    // {
+    //     <p>@line</p>
+    // }
+}

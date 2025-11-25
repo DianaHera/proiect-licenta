@@ -1,0 +1,18 @@
+﻿@page
+@model PROIECT_Web.Pages.FavoritePages.IndexModel
+
+@{
+    ViewData["Title"] = "Favorite";
+    Layout = "~/Pages/Shared/_Layout.cshtml";
+}
+
+<h1>Favorite</h1>
+
+<p>Alege ce tip de conținut dorești să vezi:</p>
+
+<div class="d-flex gap-3 flex-wrap justify-content-center my-4">
+    <a asp-page="/FavoritePages/Retete" class="btn btn-favorite-retete">Rețete Favorite</a>
+    <a asp-page="/FavoritePages/Lectii" class="btn btn-favorite-lectii">Lecții Favorite</a>
+</div>
+
+

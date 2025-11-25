@@ -1,0 +1,105 @@
+﻿@page
+@model PROIECT_Web.Pages.Retete.DetailsModel
+
+@{
+    ViewData["Title"] = "Detalii rețetă";
+    Layout = "~/Pages/Shared/_Layout.cshtml";
+}
+
+<h1 class="text-success fw-bold">@Model.Reteta.Titlu</h1>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <div class="mb-3">
+            <strong>Ingrediente:</strong>
+            <ul>
+                @foreach (var ingredient in Model.Reteta.Ingrediente.Split(","))
+                {
+                    <li>@ingredient.Trim()</li>
+                }
+            </ul>
+        </div>
+
+        <div class="mb-3">
+            <strong>Instrucțiuni:</strong>
+            <p>@Model.Reteta.Instructiuni</p>
+        </div>
+
+        <div class="text-muted">
+            <small>Publicată la: @Model.Reteta.DataPublicare.ToString("dd.MM.yyyy HH:mm")</small>
+        </div>
+
+        @if (User.Identity?.IsAuthenticated ?? false)
+        {
+            <form method="post" asp-page-handler="ToggleFavorite" class="mt-3">
+                <input type="hidden" name="Id" value="@Model.Reteta.Id" />
+                <h4>Click to add to favourites</h4>
+                <button type="submit" class="btn border-0 bg-transparent p-0">
+                    <img src="@Url.Content(Model.EsteFavorite ? "~/icon/heart (1).png" : "~/icon/heart.png")"
+                    alt="Favorite" style="width: 32px; height: 32px;" />
+                </button>
+            </form>
+        }
+    </div>
+</div>
+
+@if (User.Identity?.IsAuthenticated ?? false)
+{
+    <form method="post" asp-page-handler="Rating">
+        <input type="hidden" name="Id" value="@Model.Reteta.Id" />
+        <label>Acordă un rating:</label>
+        <select name="Valoare" class="form-select w-auto d-inline">
+            @for (int i = 1; i <= 5; i++)
+            {
+                <option value="@i" selected="@(i == Model.RatingUtilizator)">@i stele</option>
+            }
+        </select>
+        <button type="submit" class="btn btn-sm btn-outline-primary">Trimite</button>
+    </form>
+}
+
+<p class="mt-2"><strong>Rating mediu:</strong> @Model.MedieRating.ToString("0.00") din 5</p>
+<a asp-page-handler="ExportPdf" asp-route-id="@Model.Reteta.Id" class="btn btn-secondary mb-3">Exportă PDF</a>
+
+
+<!-- Comentarii -->
+<div class="card-rating">
+    <h3 class="fw-bold">Comentarii</h3>
+
+    @foreach (var comentariu in Model.Comentarii)
+    {
+        <div class="comment-box">
+            <div class="comment-header">
+                <span class="comment-author">@comentariu.UserName</span>
+                <span class="comment-date">@comentariu.Data.ToString("dd.MM.yyyy HH:mm")</span>
+            </div>
+            <p>@comentariu.Continut</p>
+        </div>
+
+    }
+
+    @if (User.Identity?.IsAuthenticated ?? false)
+    {
+        <form method="post">
+            <div class="form-group">
+                <label for="comentariuNou"><strong>Adaugă un comentariu:</strong></label>
+                <textarea class="form-control" id="comentariuNou" name="Continut" rows="3"></textarea>
+            </div>
+            <input type="hidden" name="RetetaId" value="@Model.Reteta.Id" />
+            <button type="submit" class="btn btn-primary mt-2">Trimite</button>
+        </form>
+    }
+    else
+    {
+        <p><a asp-area="Identity" asp-page="/Account/Login">Autentifică-te</a> pentru a comenta.</p>
+    }
+</div>
+
+<!-- Navigare -->
+<div>
+    @if (User.IsInRole("Admin"))
+    {
+        <a asp-page="./Edit" asp-route-id="@Model.Reteta.Id" class="btn btn-outline-secondary btn-sm">Editează</a>
+    }
+    <a asp-page="./Index" class="btn btn-link btn-sm">Înapoi la listă</a>
+</div>

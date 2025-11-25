@@ -1,0 +1,36 @@
+﻿@page
+@model PROIECT_Web.Pages.FavoritePages.ReteteModel
+@{
+    ViewData["Title"] = "Retete Favorite";
+    Layout = "~/Pages/Shared/_Layout.cshtml";
+}
+
+<h1 class="mb-4">Rețetele mele favorite</h1>
+
+@if (Model.Retete.Any())
+{
+    <div class="row">
+        @foreach (var reteta in Model.Retete)
+        {
+            <div class="col-md-4 mb-4">
+                <a asp-page="/Retete/Details" asp-route-id="@reteta.Id" class="text-decoration-none text-dark">
+                    <div class="card card-lectie shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">@reteta.Titlu</h5>
+                            <p class="card-text text-truncate" style="max-height: 6rem; overflow: hidden;">
+                                Ingrediente: @reteta.Ingrediente
+                            </p>
+                        </div>
+                        <div class="card-footer text-muted">
+                            Publicat la: @reteta.DataPublicare.ToString("dd MMMM yyyy")
+                        </div>
+                    </div>
+                </a>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <p class="text-muted">Nu sunt favorite.</p>
+}

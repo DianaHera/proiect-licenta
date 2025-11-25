@@ -1,0 +1,36 @@
+﻿@page
+@model PROIECT_Web.Pages.FavoritePages.LectiiModel
+@{
+    ViewData["Title"] = "Lectii Favorite";
+    Layout = "~/Pages/Shared/_Layout.cshtml";
+}
+
+<h1 class="mb-4">Lecțiile mele favorite</h1>
+
+@if (Model.Lectii.Any())
+{
+    <div class="row">
+        @foreach (var lectie in Model.Lectii)
+        {
+            <div class="col-md-4 mb-4">
+                <a asp-page="/Lectii/Details" asp-route-id="@lectie.Id" class="text-decoration-none text-dark">
+                    <div class="card card-lectie shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">@lectie.Titlu</h5>
+                            <p class="card-text text-truncate" style="max-height: 6rem; overflow: hidden;">
+                                @lectie.Continut
+                            </p>
+                        </div>
+                        <div class="card-footer text-muted">
+                            Publicat la: @lectie.DataPublicare.ToString("dd MMMM yyyy")
+                        </div>
+                    </div>
+                </a>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <p class="text-muted">Nu sunt favorite.</p>
+}
