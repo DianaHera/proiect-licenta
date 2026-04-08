@@ -1,23 +1,23 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
-using PROIECT_Web.Data;
-using PROIECT_Web.Models;
-using PROIECT_Web.Service; // Asigurã-te cã ai acces la namespace-ul AIService
+using FoodWorld.Data;
+using FoodWorld.Models;
+using FoodWorld.Service; // Asigurã-te cã ai acces la namespace-ul AIService
 using System.Collections.Generic; // Asigurã-te cã ai acest namespace
 using System.Linq; // Asigurã-te cã ai acest namespace
 using System.Threading.Tasks; // Asigurã-te cã ai acest namespace
 
-namespace PROIECT_Web.Pages
+namespace FoodWorld.Pages
 {
     public class IndexModel : PageModel
     {
-        private readonly PROIECT_WebContext _context;
+        private readonly FoodWorldContext _context;
         private readonly IConfiguration _configuration; // Pãstreazã dacã ai nevoie de el
         private readonly AIService _aiService; // Serviciul AI injectat
 
         // Constructorul prime?te acum AIService prin injec?ie de dependen?e
-        public IndexModel(PROIECT_WebContext context, IConfiguration configuration, AIService aiService)
+        public IndexModel(FoodWorldContext context, IConfiguration configuration, AIService aiService)
         {
             _context = context;
             _configuration = configuration;

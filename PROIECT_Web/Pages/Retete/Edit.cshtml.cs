@@ -1,33 +1,32 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.RazorPages;
-using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.EntityFrameworkCore;
-using PROIECT_Web.Data;
-using PROIECT_Web.Models;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using FoodWorld.Data;
+using FoodWorld.Models;
 
-namespace PROIECT_Web.Pages.Retete
+namespace FoodWorld.Pages.Retete
 {
-    [Authorize(Roles = "Admin")]
     public class EditModel : PageModel
     {
-        private readonly PROIECT_WebContext _context;
+        private readonly FoodWorldContext _context;
 
-        public EditModel(PROIECT_WebContext context)
+        public EditModel(FoodWorldContext context)
         {
             _context = context;
         }
 
         [BindProperty]
-        public Reteta Reteta { get; set; } = default!;
+        public Reteta Reteta { get; set; }
 
         [BindProperty]
         public List<int> CategoriiSelectate { get; set; } = new();
 
-        public MultiSelectList CategoriiDisponibile { get; set; } = default!;
+        public List<SelectListItem> ToateCategoriile { get; set; } = new();
 
         public async Task<IActionResult> OnGetAsync(int? id)
         {
@@ -36,47 +35,58 @@ namespace PROIECT_Web.Pages.Retete
 
             Reteta = await _context.Retete
                 .Include(r => r.ReteteCategorii)
-                    .ThenInclude(rc => rc.Categorie)
-                .FirstOrDefaultAsync(m => m.Id == id);
+                .FirstOrDefaultAsync(r => r.Id == id);
 
             if (Reteta == null)
                 return NotFound();
 
-            CategoriiSelectate = Reteta.ReteteCategorii.Select(rc => rc.CategorieId).ToList();
+            var categorii = await _context.Categorii.ToListAsync();
 
-            CategoriiDisponibile = new MultiSelectList(await _context.Categorii.ToListAsync(), "Id", "Nume", CategoriiSelectate);
+            ToateCategoriile = categorii.Select(c => new SelectListItem
+            {
+                Value = c.Id.ToString(),
+                Text = c.Nume
+            }).ToList();
+
+            CategoriiSelectate = Reteta.ReteteCategorii
+                .Select(rc => rc.CategorieId)
+                .ToList();
 
             return Page();
         }
 
         public async Task<IActionResult> OnPostAsync()
         {
-            var retetaExistenta = await _context.Retete
+            var retetaDinDb = await _context.Retete
                 .Include(r => r.ReteteCategorii)
                 .FirstOrDefaultAsync(r => r.Id == Reteta.Id);
 
-            if (retetaExistenta == null)
+            if (retetaDinDb == null)
                 return NotFound();
 
-            // Update simple fields
-            retetaExistenta.Titlu = Reteta.Titlu;
-            retetaExistenta.Ingrediente = Reteta.Ingrediente;
-            retetaExistenta.Instructiuni = Reteta.Instructiuni;
-            retetaExistenta.DataPublicare = Reteta.DataPublicare;
+            retetaDinDb.Titlu = Reteta.Titlu;
+            retetaDinDb.Ingrediente = Reteta.Ingrediente;
+            retetaDinDb.Instructiuni = Reteta.Instructiuni;
+            retetaDinDb.DurataMinute = Reteta.DurataMinute;
+            retetaDinDb.Dificultate = Reteta.Dificultate;
+            retetaDinDb.Portii = Reteta.Portii;
+            retetaDinDb.DataPublicare = Reteta.DataPublicare;
 
-            // Update categories
-            retetaExistenta.ReteteCategorii.Clear();
-            foreach (var catId in CategoriiSelectate)
+            // resetăm categoriile
+            retetaDinDb.ReteteCategorii.Clear();
+
+            foreach (var categorieId in CategoriiSelectate)
             {
-                retetaExistenta.ReteteCategorii.Add(new RetetaCategorie
+                retetaDinDb.ReteteCategorii.Add(new RetetaCategorie
                 {
-                    CategorieId = catId,
-                    RetetaId = retetaExistenta.Id
+                    RetetaId = retetaDinDb.Id,
+                    CategorieId = categorieId
                 });
             }
 
             await _context.SaveChangesAsync();
-            return RedirectToPage("./Index");
+
+            return RedirectToPage("./Details", new { id = retetaDinDb.Id });
         }
     }
 }

@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
-namespace PROIECT_Web.Models
+namespace FoodWorld.Models
 {
     public class Categorie
     {

@@ -1,5 +1,6 @@
 ﻿@page
-@model PROIECT_Web.Pages.Retete.EditModel
+@model FoodWorld.Pages.Retete.EditModel
+@using FoodWorld.Models
 
 @{
     ViewData["Title"] = "Edit";
@@ -10,50 +11,83 @@
 
 <h4>Reteta</h4>
 <hr />
+
 <div class="row">
     <div class="col-md-4">
+
         <form method="post">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
             <input type="hidden" asp-for="Reteta.Id" />
+
             <div class="form-group">
-                <span class="text-danger">*</span>
-                <label asp-for="Reteta.Titlu" class="control-label"></label>
+                <label asp-for="Reteta.Titlu"></label>
                 <input asp-for="Reteta.Titlu" class="form-control" />
-                <span asp-validation-for="Reteta.Titlu" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <span class="text-danger">*</span>
-                <label asp-for="Reteta.Ingrediente" class="control-label"></label>
-                <input asp-for="Reteta.Ingrediente" class="form-control" />
-                <span asp-validation-for="Reteta.Ingrediente" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <span class="text-danger">*</span>
-                <label asp-for="Reteta.Instructiuni" class="control-label"></label>
-                <input asp-for="Reteta.Instructiuni" class="form-control" />
-                <span asp-validation-for="Reteta.Instructiuni" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label for="CategoriiSelectate">Categorii</label>
-                <select asp-for="CategoriiSelectate" asp-items="Model.CategoriiDisponibile" multiple class="form-control"></select>
             </div>
 
             <div class="form-group">
-                <label asp-for="Reteta.DataPublicare" class="control-label"></label>
-                <input asp-for="Reteta.DataPublicare" class="form-control" />
-                <span asp-validation-for="Reteta.DataPublicare" class="text-danger"></span>
+                <label asp-for="Reteta.Ingrediente"></label>
+                <textarea asp-for="Reteta.Ingrediente" class="form-control" rows="6"></textarea>
             </div>
+
+            <div class="form-group">
+                <label asp-for="Reteta.Instructiuni"></label>
+                <textarea asp-for="Reteta.Instructiuni" class="form-control" rows="6"></textarea></>
+            </div>
+
+            <div class="form-group">
+                <label>Categorii</label>
+
+                @foreach (var categorie in Model.ToateCategoriile)
+                {
+                    var checkedCat = Model.CategoriiSelectate.Contains(int.Parse(categorie.Value));
+
+                    <div class="form-check">
+                        <input class="form-check-input"
+                               type="checkbox"
+                               name="CategoriiSelectate"
+                               value="@categorie.Value"
+                               checked="@checkedCat" />
+
+                        <label class="form-check-label">
+                            @categorie.Text
+                        </label>
+                    </div>
+                }
+
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Reteta.DurataMinute"></label>
+                <input asp-for="Reteta.DurataMinute" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Reteta.Dificultate"></label>
+                <select asp-for="Reteta.Dificultate"
+                        class="form-control"
+                        asp-items="Html.GetEnumSelectList<Dificultate>()">
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Reteta.Portii"></label>
+                <input asp-for="Reteta.Portii" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Reteta.DataPublicare"></label>
+                <input asp-for="Reteta.DataPublicare" type="date" class="form-control" />
+            </div>
+
             <div class="form-group">
                 <input type="submit" value="Save" class="btn btn-primary" />
             </div>
+
         </form>
+
     </div>
 </div>
 
 <div>
-    <a asp-page="./Index">Back to List</a>
+    <a asp-page="Index">Back to List</a>
 </div>
-
-@section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
-}

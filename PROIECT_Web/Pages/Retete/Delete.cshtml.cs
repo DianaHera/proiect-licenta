@@ -5,18 +5,18 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
-using PROIECT_Web.Data;
-using PROIECT_Web.Models;
+using FoodWorld.Data;
+using FoodWorld.Models;
 using Microsoft.AspNetCore.Authorization; // ← adăugat
 
-namespace PROIECT_Web.Pages.Retete
+namespace FoodWorld.Pages.Retete
 {
     [Authorize(Roles = "Admin")] // ← adăugat
     public class DeleteModel : PageModel
     {
-        private readonly PROIECT_WebContext _context;
+        private readonly FoodWorldContext _context;
 
-        public DeleteModel(PROIECT_WebContext context)
+        public DeleteModel(FoodWorldContext context)
         {
             _context = context;
         }

@@ -1,5 +1,6 @@
 ﻿@page
-@model PROIECT_Web.Pages.Retete.CreateModel
+@model FoodWorld.Pages.Retete.CreateModel
+@using FoodWorld.Models
 
 @{
     ViewData["Title"] = "Create";
@@ -23,13 +24,29 @@
             <div class="form-group">
                 <span class="text-danger">*</span>
                 <label asp-for="Reteta.Ingrediente" class="control-label"></label>
-                <input asp-for="Reteta.Ingrediente" class="form-control" />
+
+                <textarea asp-for="Reteta.Ingrediente"
+                          class="form-control"
+                          rows="6"
+                          placeholder="Ex:
+                200 g faina
+                150 g zahar
+                2 oua
+                100 g morcovi"></textarea>
+
                 <span asp-validation-for="Reteta.Ingrediente" class="text-danger"></span>
             </div>
             <div class="form-group">
                 <span class="text-danger">*</span>
                 <label asp-for="Reteta.Instructiuni" class="control-label"></label>
-                <input asp-for="Reteta.Instructiuni" class="form-control" />
+                <textarea asp-for="Reteta.Instructiuni"
+                          class="form-control"
+                          rows="6"
+                          placeholder="Ex:
+                1. Preincalzeste cuptorul
+                2. Amesteca ingredientele
+                3. Adauga morcovii
+                4. Coace 40 minute"></textarea>
                 <span asp-validation-for="Reteta.Instructiuni" class="text-danger"></span>
             </div>
             <div class="form-group">
@@ -48,12 +65,30 @@
                     </div>
                 }
             </div>
+            <div class="form-group">
+                <label asp-for="Reteta.DurataMinute"></label>
+                <input asp-for="Reteta.DurataMinute" class="form-control" min="1" />
+            </div>
+            <div class="form-group">
+                <label asp-for="Reteta.Dificultate"></label>
+                <select asp-for="Reteta.Dificultate"
+                        class="form-control"
+                        asp-items="Html.GetEnumSelectList<Dificultate>()">
+                </select>
+            </div>
 
             <div class="form-group">
-                <label asp-for="Reteta.DataPublicare" class="control-label"></label>
-                <input asp-for="Reteta.DataPublicare" class="form-control" />
-                <span asp-validation-for="Reteta.DataPublicare" class="text-danger"></span>
+                <label asp-for="Reteta.Portii"></label>
+                <input asp-for="Reteta.Portii" class="form-control" min="1" />
+                <span asp-validation-for="Reteta.Portii" class="text-danger"></span>
             </div>
+
+            <div class="form-group">
+                <label asp-for="Reteta.DataPublicare" typeof="date" class="control-label"></label>
+                <input asp-for="Reteta.DataPublicare" type="date" class="form-control" />
+                <span asp-validation-for="Reteta.DataPublicare" typeof="date" class="text-danger"></span>
+            </div>
+
             <div class="form-group">
                 <input type="submit" value="Create" class="btn btn-primary" />
             </div>

@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
-namespace PROIECT_Web.Pages;
+namespace FoodWorld.Pages;
 
 public class PrivacyModel : PageModel
 {

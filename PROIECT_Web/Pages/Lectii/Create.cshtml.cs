@@ -5,30 +5,32 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using Microsoft.AspNetCore.Mvc.Rendering;
-using PROIECT_Web.Data;
-using PROIECT_Web.Models;
+using FoodWorld.Data;
+using FoodWorld.Models;
+using Microsoft.AspNetCore.Identity;
 
-namespace PROIECT_Web.Pages.Lectii
+namespace FoodWorld.Pages.Lectii
 {
-    [Authorize(Roles = "Admin")]
-
+    // Orice utilizator autentificat poate crea lecții
+    [Authorize]
     public class CreateModel : PageModel
     {
-        private readonly PROIECT_Web.Data.PROIECT_WebContext _context;
+        private readonly FoodWorldContext _context;
+        private readonly UserManager<ApplicationUser> _userManager;
 
-        public CreateModel(PROIECT_Web.Data.PROIECT_WebContext context)
+        public CreateModel(FoodWorldContext context, UserManager<ApplicationUser> userManager)
         {
             _context = context;
+            _userManager = userManager;
         }
+
+        [BindProperty]
+        public Lectie Lectie { get; set; } = default!;
 
         public IActionResult OnGet()
         {
             return Page();
         }
-
-        [BindProperty]
-        public Lectie Lectie { get; set; } = default!;
 
         // For more information, see https://aka.ms/RazorPagesCRUD.
         public async Task<IActionResult> OnPostAsync()
@@ -37,6 +39,10 @@ namespace PROIECT_Web.Pages.Lectii
             {
                 return Page();
             }
+
+            // Legăm lecția de utilizatorul curent
+            var userId = _userManager.GetUserId(User); // id-ul ApplicationUser
+            Lectie.UserId = userId;
 
             _context.Lectii.Add(Lectie);
             await _context.SaveChangesAsync();

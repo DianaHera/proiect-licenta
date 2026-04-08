@@ -1,33 +1,53 @@
+﻿using DinkToPdf;
 using DinkToPdf.Contracts;
-using DinkToPdf;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using PROIECT_Web.Data;
-using DinkToPdf;
-using DinkToPdf.Contracts;
+using FoodWorld.Data;
+using FoodWorld.Models;
 using System.Runtime.InteropServices;
 
 var builder = WebApplication.CreateBuilder(args);
-var connectionString = builder.Configuration.GetConnectionString("PROIECT_WebContextConnection") ?? throw new InvalidOperationException("Connection string 'PROIECT_WebContextConnection' not found.");
 
-builder.Services.AddDbContext<PROIECT_WebContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("PROIECT_WebContextConnection")));
+var connectionString = builder.Configuration.GetConnectionString("FoodWorldContextConnection")
+    ?? throw new InvalidOperationException("Connection string 'FoodWorldContextConnection' not found.");
 
-builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = false).AddRoles<IdentityRole>().AddEntityFrameworkStores<PROIECT_WebContext>();
+builder.Services.AddDbContext<FoodWorldContext>(options =>
+    options.UseSqlServer(connectionString));
 
-builder.Services.AddScoped<PROIECT_Web.Service.AIService>();
+// Identity (ApplicationUser + Roles)
+builder.Services
+    .AddDefaultIdentity<ApplicationUser>(options =>
+    {
+        options.SignIn.RequireConfirmedAccount = false;
+    })
+    .AddRoles<IdentityRole>()
+    .AddEntityFrameworkStores<FoodWorldContext>();
 
+// (de obicei e redundant, dar ajută în unele configurații)
+builder.Services.AddAuthentication();
 
-if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
+// Authorization policies
+builder.Services.AddAuthorization(options =>
 {
-    builder.Services.AddSingleton(typeof(IConverter), new SynchronizedConverter(new PdfTools()));
-}
+    options.AddPolicy("AdminOnly", policy => policy.RequireRole("Admin"));
+});
 
+// Services
+builder.Services.AddScoped<FoodWorld.Service.AIService>();
 
-// Add services to the container.
-builder.Services.AddRazorPages();
+// DinkToPdf
+// IMPORTANT: funcționează doar dacă ai librăria nativă (ex: pachetul DinkToPdfIncludesDependencies) și rulezi x64.
+builder.Services.AddSingleton<IConverter>(new SynchronizedConverter(new PdfTools()));
+
+// Razor Pages + protejăm folderul /Admin cu o politică de autorizare
+builder.Services.AddRazorPages(options =>
+{
+    options.Conventions.AuthorizeFolder("/Admin", "AdminOnly");
+});
 
 var app = builder.Build();
-// dup� `var app = builder.Build();`
+
+// SEED (rol Admin + user admin)
 using (var scope = app.Services.CreateScope())
 {
     var services = scope.ServiceProvider;
@@ -40,6 +60,7 @@ if (!app.Environment.IsDevelopment())
     app.UseExceptionHandler("/Error");
     app.UseHsts();
 }
+
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 

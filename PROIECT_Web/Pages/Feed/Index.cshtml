@@ -1,0 +1,80 @@
+﻿@page
+@model FoodWorld.Pages.Feed.IndexModel
+@{
+    ViewData["Title"] = "Feed";
+}
+
+<h1>Feed</h1>
+
+<form method="get" class="row g-2 align-items-end mb-4">
+    <div class="col-12 col-md-4">
+        <label class="form-label fw-semibold">Tip</label>
+        <select class="form-select" name="Type">
+            <option value="all" selected="@(Model.Type == "all")">Toate</option>
+            <option value="recipe" selected="@(Model.Type == "recipe")">Doar rețete</option>
+            <option value="lesson" selected="@(Model.Type == "lesson")">Doar lecții</option>
+        </select>
+    </div>
+
+    <div class="col-12 col-md-5">
+        <label class="form-label fw-semibold">Sortare</label>
+        <select class="form-select" name="Sort">
+            <option value="recent" selected="@(Model.Sort == "recent")">Cele mai recente</option>
+            <option value="oldest" selected="@(Model.Sort == "oldest")">Cele mai vechi</option>
+
+            <option value="rating_desc" selected="@(Model.Sort == "rating_desc")">
+                Ratingul cel mai mare
+            </option>
+
+            <option value="rating_asc" selected="@(Model.Sort == "rating_asc")">
+                Ratingul cel mai mic
+            </option>
+
+            <option value="comments_desc" selected="@(Model.Sort == "comments_desc")">
+                Cele mai multe comentarii
+            </option>
+
+            <option value="comments_asc" selected="@(Model.Sort == "comments_asc")">
+                Cele mai puține comentarii
+            </option>
+        </select>
+    </div>
+
+    <div class="col-12 col-md-3">
+        <button type="submit" class="btn btn-primary w-100">Aplică</button>
+    </div>
+</form>
+
+@if (!Model.Items.Any())
+{
+    <p class="text-muted">
+        Deocamdată nu urmărești pe nimeni sau cei pe care îi urmărești nu au postat nimic.
+    </p>
+}
+else
+{
+    <div class="list-group">
+        @foreach (var item in Model.Items)
+        {
+            <a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center"
+               asp-page="@item.DetailsPage" asp-route-id="@item.ItemId">
+
+                <div class="me-3">
+                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                        <strong>@item.Title</strong>
+                        <span class="text-muted">de @item.AuthorName</span>
+                        <span class="text-muted">• @item.PublishedAt.ToString("dd.MM.yyyy HH:mm")</span>
+                    </div>
+
+                    <div class="text-muted small mt-1">
+                        Rating: <strong>@item.RatingAvg.ToString("0.0")</strong> ★
+                        <span class="mx-2">•</span>
+                        Comentarii: <strong>@item.CommentsCount</strong>
+                    </div>
+                </div>
+
+                <span class="badge @item.BadgeClass">@item.BadgeText</span>
+            </a>
+        }
+    </div>
+}

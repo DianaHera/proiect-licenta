@@ -1,7 +1,7 @@
 ﻿using System;
 using System.ComponentModel.DataAnnotations;
 
-namespace PROIECT_Web.Models
+namespace FoodWorld.Models
 {
     public class Lectie
     {
@@ -14,5 +14,7 @@ namespace PROIECT_Web.Models
         public string Continut { get; set; } = string.Empty;
 
         public DateTime DataPublicare { get; set; } = DateTime.Now;
+        public string? UserId { get; set; }
+        public ApplicationUser? User { get; set; }
     }
 }

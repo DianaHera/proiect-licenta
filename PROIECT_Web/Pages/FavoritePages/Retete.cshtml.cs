@@ -1,22 +1,24 @@
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using PROIECT_Web.Data;
-using PROIECT_Web.Models;
+using FoodWorld.Data;
+using FoodWorld.Models;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authorization;
 
-namespace PROIECT_Web.Pages.FavoritePages
+namespace FoodWorld.Pages.FavoritePages
 {
     [Authorize]
     public class ReteteModel : PageModel
     {
-        private readonly PROIECT_WebContext _context;
-        private readonly UserManager<IdentityUser> _userManager;
+        private readonly FoodWorldContext _context;
+        private readonly UserManager<ApplicationUser> _userManager;
 
-        public ReteteModel(PROIECT_WebContext context, UserManager<IdentityUser> userManager)
+        public ReteteModel(
+            FoodWorldContext context,
+            UserManager<ApplicationUser> userManager)
         {
             _context = context;
             _userManager = userManager;
@@ -27,6 +29,7 @@ namespace PROIECT_Web.Pages.FavoritePages
         public async Task OnGetAsync()
         {
             var userId = _userManager.GetUserId(User);
+
             Retete = await _context.Favorite
                 .Where(f => f.UserId == userId && f.RetetaId != null)
                 .Include(f => f.Reteta)

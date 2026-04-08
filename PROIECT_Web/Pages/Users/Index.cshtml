@@ -1,0 +1,50 @@
+﻿@page
+@model FoodWorld.Pages.Users.IndexModel
+@{
+    ViewData["Title"] = "Caută utilizatori";
+}
+
+<h1>Caută utilizatori</h1>
+
+<form method="get" class="mb-3">
+    <div class="input-group">
+        <input asp-for="SearchTerm" class="form-control" placeholder="Caută după nume sau email..." />
+        <button type="submit" class="btn btn-primary">Caută</button>
+    </div>
+</form>
+
+@if (Model.Users.Any())
+{
+    <div class="list-group">
+        @foreach (var u in Model.Users)
+        {
+            <div class="list-group-item d-flex justify-content-between align-items-center">
+                <div>
+                    <strong>@(string.IsNullOrEmpty(u.DisplayName) ? u.Email : u.DisplayName)</strong>
+                    <div class="text-muted">@u.Email</div>
+                </div>
+
+                <div>
+                    @if (Model.FollowingIds.Contains(u.Id))
+                    {
+                        <form method="post" asp-page-handler="Unfollow" class="d-inline">
+                            <input type="hidden" name="userId" value="@u.Id" />
+                            <button type="submit" class="btn btn-outline-secondary btn-sm">Unfollow</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <form method="post" asp-page-handler="Follow" class="d-inline">
+                            <input type="hidden" name="userId" value="@u.Id" />
+                            <button type="submit" class="btn btn-primary btn-sm">Follow</button>
+                        </form>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <p class="text-muted">Nu s-au găsit utilizatori.</p>
+}

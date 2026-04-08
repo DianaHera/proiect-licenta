@@ -2,7 +2,7 @@
 
 #nullable disable
 
-namespace PROIECT_Web.Migrations
+namespace FoodWorld.Migrations
 {
     /// <inheritdoc />
     public partial class ManyToMany_CategoriiReteta : Migration

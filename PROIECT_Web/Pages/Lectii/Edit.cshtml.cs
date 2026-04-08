@@ -7,18 +7,18 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
-using PROIECT_Web.Data;
-using PROIECT_Web.Models;
+using FoodWorld.Data;
+using FoodWorld.Models;
 
-namespace PROIECT_Web.Pages.Lectii
+namespace FoodWorld.Pages.Lectii
 {
     [Authorize(Roles = "Admin")]
 
     public class EditModel : PageModel
     {
-        private readonly PROIECT_Web.Data.PROIECT_WebContext _context;
+        private readonly FoodWorld.Data.FoodWorldContext _context;
 
-        public EditModel(PROIECT_Web.Data.PROIECT_WebContext context)
+        public EditModel(FoodWorld.Data.FoodWorldContext context)
         {
             _context = context;
         }

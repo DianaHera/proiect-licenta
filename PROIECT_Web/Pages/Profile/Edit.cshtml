@@ -1,0 +1,51 @@
+﻿@page
+@model FoodWorld.Pages.Profile.EditModel
+@{
+    ViewData["Title"] = "Editează profilul";
+}
+
+<h1>Editează profilul</h1>
+
+<div class="row">
+    <div class="col-md-4">
+        <h4>Poza de profil</h4>
+        @if (!string.IsNullOrEmpty(Model.CurrentProfileImagePath))
+        {
+            <img src="@Model.CurrentProfileImagePath" alt="Poza de profil"
+                 class="img-fluid rounded-circle mb-3" style="max-width: 200px;" />
+        }
+        else
+        {
+            <p class="text-muted">Nu ai încă o poză de profil.</p>
+        }
+    </div>
+
+    <div class="col-md-8">
+        <form method="post" enctype="multipart/form-data">
+            <div class="mb-3">
+                <label asp-for="Input.DisplayName" class="form-label">Nume afișat</label>
+                <input asp-for="Input.DisplayName" class="form-control" />
+                <span asp-validation-for="Input.DisplayName" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Input.Bio" class="form-label">Descriere</label>
+                <textarea asp-for="Input.Bio" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="Input.Bio" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Input.ProfileImage" class="form-label">Poză de profil</label>
+                <input asp-for="Input.ProfileImage" class="form-control" type="file" />
+                <span asp-validation-for="Input.ProfileImage" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Salvează</button>
+            <a asp-page="/Profile/Index" class="btn btn-secondary ms-2">Anulează</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,49 @@
+﻿@page
+@model FoodWorld.Pages.Admin.IndexModel
+@{
+    ViewData["Title"] = "Panou Admin";
+}
+
+<h1 class="mt-4 mb-3">Panou Administrator</h1>
+
+<p class="text-muted">
+    Aici poți administra toate resursele și funcționalitățile aplicației.
+</p>
+
+<div class="row">
+
+    <!-- Lectii -->
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h4>Lecții</h4>
+                <p>Gestionează capitolele, lecțiile și materialele educaționale.</p>
+                <a class="btn btn-primary" asp-page="/Lectii/Index">Administrează lecțiile</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rețete -->
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h4>Rețete</h4>
+                <p>Vezi, creează, modifică și șterge rețete.</p>
+                <a class="btn btn-primary" asp-page="/Retete/Index">Administrează rețetele</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Utilizatori -->
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h4>Utilizatori</h4>
+                <p>Listă utilizatori, roluri și permisiuni (în lucru).</p>
+                <a class="btn btn-secondary disabled">Utilizatori – în curând</a>
+            </div>
+        </div>
+    </div>
+
+</div>
+

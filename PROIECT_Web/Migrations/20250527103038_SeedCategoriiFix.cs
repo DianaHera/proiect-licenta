@@ -4,7 +4,7 @@
 
 #pragma warning disable CA1814 // Prefer jagged arrays over multidimensional
 
-namespace PROIECT_Web.Migrations
+namespace FoodWorld.Migrations
 {
     /// <inheritdoc />
     public partial class SeedCategoriiFix : Migration

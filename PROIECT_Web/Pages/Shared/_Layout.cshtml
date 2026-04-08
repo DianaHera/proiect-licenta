@@ -3,11 +3,11 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - PROIECT_Web</title>
+    <title>@ViewData["Title"] - FoodWorld</title>
 
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/PROIECT_Web.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/FoodWorld.styles.css" asp-append-version="true" />
 
 
     <style>
@@ -56,6 +56,10 @@
                 color: var(--culoare-text-selectat);
                 text-decoration: underline;
             }
+
+        button, .btn-primary {
+            background-color: var(--culoare2);
+        }
 
         .custom-card {
             background-color: white;
@@ -113,7 +117,7 @@
             background-color: var(--culoare1);
             color: var(--culoare-text);
             text-align: center;
-            padding: 1rem 0;
+            /*padding: 1rem 0;*/
             border-top: 1px solid var(--culoare3);
         }
         /* Bula individuală de comentariu */
@@ -309,6 +313,36 @@
             border: 1px solid #4ecca3;
         }
 
+        /*INGREDIENTE SI INSTRUCTIUNI*/
+        .recipe-container {
+            display: flex;
+            gap: 40px;
+            margin-top: 30px;
+        }
+
+        .recipe-ingrediente {
+            width: 35%;
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .recipe-instructiuni {
+            width: 65%;
+        }
+
+        .recipe-ingrediente ul {
+            list-style-type: disc;
+            padding-left: 20px;
+        }
+
+        .recipe-instructiuni ol {
+            padding-left: 20px;
+        }
+
+        .recipe-instructiuni li {
+            margin-bottom: 10px;
+        }
 
     </style>
 </head>
@@ -317,7 +351,7 @@
         <!-- Navbar here (nemodificat) -->
         <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm">
             <div class="container">
-                <a class="navbar-brand" asp-page="/Index">PROIECT_Web</a>
+                <a class="navbar-brand" asp-page="/Index">FoodWorld</a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
                         aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
@@ -336,17 +370,39 @@
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-page="/Lectii/Index">Lecții</a>
                         </li>
+
                         @if (User.Identity != null && User.Identity.IsAuthenticated)
                         {
                             <li class="nav-item">
                                 <a class="nav-link text-dark" asp-page="/FavoritePages/Index">Favorite</a>
                             </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-page="/Feed/Index">Feed</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-page="/Users/Index">Caută utilizatori</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-page="/ShoppingList/Index">Shopping List</a>
+                            </li>
+                        }
+
+                        <!-- ⭐ BUTON ADMIN: apare DOAR dacă userul are rolul Admin -->
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-page="/Admin/Index">Admin</a>
+                            </li>
                         }
                     </ul>
+
 
                     <ul class="navbar-nav">
                         @if (User.Identity?.IsAuthenticated ?? false)
                         {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-page="/Profile/Index">Profil</a>
+                            </li>
                             <li class="nav-item">
                                 <a class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Manage/Index">Cont</a>
                             </li>
@@ -363,6 +419,7 @@
                             </li>
                         }
                     </ul>
+
                 </div>
             </div>
         </nav>

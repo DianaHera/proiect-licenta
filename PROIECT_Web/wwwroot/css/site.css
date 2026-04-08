@@ -20,3 +20,173 @@ html {
 body {
   margin-bottom: 60px;
 }
+ 
+
+                /*SHOPPING LIST*/
+.shopping-card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.shopping-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 10px;
+    border-bottom: 1px solid #eee;
+}
+
+    .shopping-item:last-child {
+        border-bottom: none;
+    }
+
+.check {
+    transform: scale(1.2);
+    margin-right: 15px;
+}
+
+.ingredient-info {
+    flex: 1;
+}
+
+.ingredient-name {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.ingredient-qty {
+    font-size: 14px;
+    color: #777;
+}
+
+.edit-form {
+    display: flex;
+    align-items: center;
+    margin-right: 10px;
+}
+
+.qty-input {
+    width: 70px;
+    margin-right: 8px;
+}
+
+.edit-btn {
+    border: none;
+    background: #4da3ff;
+    color: white;
+    padding: 5px 8px;
+    border-radius: 5px;
+}
+
+.delete-btn {
+    border: none;
+    background: #ff5b5b;
+    color: white;
+    padding: 6px 9px;
+    border-radius: 5px;
+}
+.done {
+    text-decoration: line-through;
+    color: #999;
+}
+
+                /*RECIPE PAGE*/
+.recipe-header {
+    margin-bottom: 10px;
+}
+
+.recipe-title {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.recipe-author {
+    color: #777;
+    font-size: 14px;
+}
+
+.recipe-meta {
+    display: flex;
+    gap: 10px;
+    margin: 15px 0 25px 0;
+}
+
+.meta-pill {
+    background: #f2f2f2;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+.recipe-grid {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 40px;
+}
+
+.ingredients-card {
+    background: #fafafa;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.instructions-card {
+    padding: 10px;
+}
+
+    .instructions-card li {
+        margin-bottom: 12px;
+        line-height: 1.6;
+    }
+
+.shopping-btn {
+    margin-top: 15px;
+    width: 100%;
+}
+
+.recipe-actions {
+    margin-top: 25px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.action-btn {
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    background: #f1f1f1;
+    text-decoration: none;
+    color: #333;
+    cursor: pointer;
+}
+
+    .action-btn:hover {
+        background: #e5e5e5;
+    }
+
+.favorite-btn {
+    background: #ffe6ea;
+}
+
+    .favorite-btn:hover {
+        background: #ffd2da;
+    }
+
+.pdf-btn {
+    background: #e8eefc;
+}
+
+.rating-form {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.rating-select {
+    padding: 5px;
+    border-radius: 5px;
+}

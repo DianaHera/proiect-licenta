@@ -1,65 +1,116 @@
 ﻿@page
-@model PROIECT_Web.Pages.Retete.DetailsModel
+@model FoodWorld.Pages.Retete.DetailsModel
 
 @{
     ViewData["Title"] = "Detalii rețetă";
     Layout = "~/Pages/Shared/_Layout.cshtml";
 }
 
-<h1 class="text-success fw-bold">@Model.Reteta.Titlu</h1>
 
-<div class="card shadow-sm mb-4">
-    <div class="card-body">
-        <div class="mb-3">
-            <strong>Ingrediente:</strong>
+
+
+    <div class="recipe-header">
+
+        <h1 class="recipe-title">@Model.Reteta.Titlu</h1>
+
+        <div class="recipe-author">
+            Publicată de <b>@Model.Reteta.User?.UserName</b>
+            • @Model.Reteta.DataPublicare.ToString("dd MMM yyyy")
+        </div>
+
+    </div>
+
+
+
+    <div class="recipe-meta">
+
+        <span class="meta-pill">⏱ @Model.Reteta.DurataMinute min</span>
+
+        <span class="meta-pill">🔥 @Model.Reteta.Dificultate</span>
+
+        <span class="meta-pill">🍽 @Model.Reteta.Portii porții</span>
+
+    </div>
+
+
+    <div class="recipe-grid">
+
+        <div class="ingredients-card">
+
+            <h3>Ingrediente</h3>
+
             <ul>
-                @foreach (var ingredient in Model.Reteta.Ingrediente.Split(","))
+                @foreach (var ingredient in Model.Reteta.Ingrediente.Split('\n'))
                 {
-                    <li>@ingredient.Trim()</li>
+                    <li>@ingredient</li>
                 }
             </ul>
-        </div>
 
-        <div class="mb-3">
-            <strong>Instrucțiuni:</strong>
-            <p>@Model.Reteta.Instructiuni</p>
-        </div>
-
-        <div class="text-muted">
-            <small>Publicată la: @Model.Reteta.DataPublicare.ToString("dd.MM.yyyy HH:mm")</small>
-        </div>
-
-        @if (User.Identity?.IsAuthenticated ?? false)
-        {
-            <form method="post" asp-page-handler="ToggleFavorite" class="mt-3">
+            <form method="post" asp-page-handler="AddShoppingList">
                 <input type="hidden" name="Id" value="@Model.Reteta.Id" />
-                <h4>Click to add to favourites</h4>
-                <button type="submit" class="btn border-0 bg-transparent p-0">
-                    <img src="@Url.Content(Model.EsteFavorite ? "~/icon/heart (1).png" : "~/icon/heart.png")"
-                    alt="Favorite" style="width: 32px; height: 32px;" />
+
+                <button class="btn btn-success shopping-btn">
+                    🛒 Add to Shopping List
                 </button>
             </form>
-        }
+
+        </div>
+
+
+        <div class="instructions-card">
+
+            <h3>Instrucțiuni</h3>
+
+            <ol>
+                @foreach (var step in Model.Reteta.Instructiuni.Split('\n'))
+                {
+                    <li>@step</li>
+                }
+            </ol>
+
+        </div>
+
     </div>
-</div>
 
-@if (User.Identity?.IsAuthenticated ?? false)
-{
-    <form method="post" asp-page-handler="Rating">
+
+
+<div class="recipe-actions">
+
+    <form method="post" asp-page-handler="ToggleFavorite">
         <input type="hidden" name="Id" value="@Model.Reteta.Id" />
-        <label>Acordă un rating:</label>
-        <select name="Valoare" class="form-select w-auto d-inline">
-            @for (int i = 1; i <= 5; i++)
-            {
-                <option value="@i" selected="@(i == Model.RatingUtilizator)">@i stele</option>
-            }
-        </select>
-        <button type="submit" class="btn btn-sm btn-outline-primary">Trimite</button>
-    </form>
-}
 
-<p class="mt-2"><strong>Rating mediu:</strong> @Model.MedieRating.ToString("0.00") din 5</p>
-<a asp-page-handler="ExportPdf" asp-route-id="@Model.Reteta.Id" class="btn btn-secondary mb-3">Exportă PDF</a>
+        <button class="action-btn favorite-btn">
+            ❤️ Favorite
+        </button>
+    </form>
+
+
+    <form method="post" asp-page-handler="Rating" class="rating-form">
+
+        <select name="Valoare" class="rating-select">
+            <option value="1">⭐ 1</option>
+            <option value="2">⭐⭐ 2</option>
+            <option value="3">⭐⭐⭐ 3</option>
+            <option value="4">⭐⭐⭐⭐ 4</option>
+            <option value="5">⭐⭐⭐⭐⭐ 5</option>
+        </select>
+
+        <input type="hidden" name="Id" value="@Model.Reteta.Id" />
+
+        <button class="btn btn-primary btn-sm">
+            Rate
+        </button>
+
+    </form>
+
+
+    <a asp-page-handler="ExportPdf"
+       asp-route-id="@Model.Reteta.Id"
+       class="action-btn pdf-btn">
+        📄 Export PDF
+    </a>
+
+</div>
 
 
 <!-- Comentarii -->
@@ -82,7 +133,7 @@
     {
         <form method="post">
             <div class="form-group">
-                <label for="comentariuNou"><strong>Adaugă un comentariu:</strong></label>
+                <label for="comentariuNou"><strong>Add comment:</strong></label>
                 <textarea class="form-control" id="comentariuNou" name="Continut" rows="3"></textarea>
             </div>
             <input type="hidden" name="RetetaId" value="@Model.Reteta.Id" />

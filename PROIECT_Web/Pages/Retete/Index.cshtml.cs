@@ -1,19 +1,19 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
-using PROIECT_Web.Data;
-using PROIECT_Web.Models;
+using FoodWorld.Data;
+using FoodWorld.Models;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace PROIECT_Web.Pages.Retete
+namespace FoodWorld.Pages.Retete
 {
     public class IndexModel : PageModel
     {
-        private readonly PROIECT_WebContext _context;
+        private readonly FoodWorldContext _context;
 
-        public IndexModel(PROIECT_WebContext context)
+        public IndexModel(FoodWorldContext context)
         {
             _context = context;
         }

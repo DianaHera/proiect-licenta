@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace PROIECT_Web.Models
+namespace FoodWorld.Models
 {
     public class Favorite
     {

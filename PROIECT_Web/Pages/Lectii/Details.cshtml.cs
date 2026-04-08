@@ -6,21 +6,21 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity;
-using PROIECT_Web.Data;
-using PROIECT_Web.Models;
+using FoodWorld.Data;
+using FoodWorld.Models;
 using Microsoft.AspNetCore.Authorization;
 
-namespace PROIECT_Web.Pages.Lectii
+namespace FoodWorld.Pages.Lectii
 {
     public class DetailsModel : PageModel
     {
-        private readonly PROIECT_WebContext _context;
-        private readonly UserManager<IdentityUser> _userManager;
+        private readonly FoodWorldContext _context;
+        private readonly UserManager<ApplicationUser> _userManager;
         public float MedieRating { get; set; }
         public int? RatingUtilizator { get; set; }
         public bool EsteFavorite { get; set; } = false;
 
-        public DetailsModel(PROIECT_WebContext context, UserManager<IdentityUser> userManager)
+        public DetailsModel(FoodWorldContext context, UserManager<ApplicationUser> userManager)
         {
             _context = context;
             _userManager = userManager;

@@ -5,7 +5,7 @@ using System.Text;
 using System.Threading.Tasks; // Asigură-te că ai acest namespace
 using System; // Asigură-te că ai acest namespace
 
-namespace PROIECT_Web.Service // Asigură-te că namespace-ul corespunde structurii tale
+namespace FoodWorld.Service // Asigură-te că namespace-ul corespunde structurii tale
 {
     public class AIService
     {

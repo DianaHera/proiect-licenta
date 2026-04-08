@@ -1,4 +1,4 @@
-﻿namespace PROIECT_Web.Models
+﻿namespace FoodWorld.Models
 {
     public class RetetaCategorie
     {
