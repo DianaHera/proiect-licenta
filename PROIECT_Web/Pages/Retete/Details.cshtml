@@ -31,7 +31,12 @@
         <span class="meta-pill">🍽 @Model.Reteta.Portii porții</span>
 
     </div>
-
+@if (!string.IsNullOrEmpty(Model.Reteta.ImagineUrl))
+{
+    <img src="@Model.Reteta.ImagineUrl"
+         class="recipe-details-image"
+         alt="@Model.Reteta.Titlu" />
+}
 
     <div class="recipe-grid">
 
@@ -104,11 +109,20 @@
     </form>
 
 
-    <a asp-page-handler="ExportPdf"
-       asp-route-id="@Model.Reteta.Id"
-       class="action-btn pdf-btn">
-        📄 Export PDF
-    </a>
+    <button type="button"
+            class="action-btn pdf-btn"
+            onclick="window.print()">
+        🖨️ Printează / Salvează PDF
+
+    </button>
+    <script>
+        window.onbeforeprint = function () {
+
+            document.title =
+                "@Model.Reteta.Titlu";
+
+        };
+    </script>
 
 </div>
 
@@ -148,9 +162,27 @@
 
 <!-- Navigare -->
 <div>
-    @if (User.IsInRole("Admin"))
-    {
-        <a asp-page="./Edit" asp-route-id="@Model.Reteta.Id" class="btn btn-outline-secondary btn-sm">Editează</a>
-    }
-    <a asp-page="./Index" class="btn btn-link btn-sm">Înapoi la listă</a>
+    <div class="mt-4 d-flex gap-2">
+
+        @if (User.IsInRole("Admin"))
+        {
+            <a asp-page="./Edit"
+               asp-route-id="@Model.Reteta.Id"
+               class="btn btn-warning">
+                ✏️ Editează
+            </a>
+
+            <a asp-page="./Delete"
+               asp-route-id="@Model.Reteta.Id"
+               class="btn btn-danger">
+                🗑️ Șterge
+            </a>
+        }
+
+        <a asp-page="./Index"
+           class="btn btn-outline-secondary">
+            ← Înapoi la rețete
+        </a>
+
+    </div>
 </div>

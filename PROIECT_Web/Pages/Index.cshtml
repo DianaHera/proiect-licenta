@@ -8,34 +8,70 @@
 <div class="custom-card about-me-section">
     <div class="row align-items-center">
         <div class="col-md-4 text-center">
-            <img src="~/DSC_0492.JPG" alt="Poza cu mine, creatoarea" class="img-fluid rounded-circle my-photo">
+            <img src="~/images/profiles/FoodWorld_logo.png" alt="Logo" class="img-fluid my-photo">
         </div>
         <div class="col-md-8">
-            <h2>Bun venit în universul meu culinar!</h2>
+            <h2>Bine ai venit în FoodWorld! 🍽️</h2>
             <p>
-                Salut! Eu sunt Diana, creatoarea acestui spațiu digital unde gătitul e o joacă, iar aromele spun povești. Sunt o fire creativă și amuzantă, iar pasiunea mea pentru bucătărie a înflorit acum aproximativ cinci ani, odată cu decizia de a deveni vegetariană. A fost momentul în care am descoperit o lume întreagă de gusturi, texturi și posibilități, transformând bucătăria în locul meu de joacă preferat.
-            </p>
-            <p>
-                Petrec ore întregi învățând, experimentând și creând rețete noi, transformând ingrediente simple în experiențe culinare memorabile. Sper ca aici să găsești inspirație, bucurie și, desigur, o mulțime de idei delicioase pentru mesele tale!
+                FoodWorld este locul unde pasiunea pentru gătit prinde viață. Descoperă sute de rețete delicioase, învață tehnici culinare prin lecții interactive și creează-ți propria colecție de preparate preferate. Evaluează și comentează rețetele, urmărește alți pasionați de gastronomie, discută prin mesageria integrată și organizează-ți ingredientele cu ajutorul listei de cumpărături. Cu funcționalitatea inteligentă de recomandare a rețetelor pe baza ingredientelor disponibile, FoodWorld te ajută să gătești mai simplu, mai rapid și mai inspirat.
             </p>
         </div>
     </div>
 </div>
-<h1>Găsește rețete folosind ingrediente</h1>
 
-<form method="post" class="mb-4">
-    <label for="Ingrediente" class="form-label">Introdu ingrediente (separate prin virgulă):</label>
-    <input type="text" id="Ingrediente" class="form-control" placeholder="ex: ceapă, tofu, roșii" asp-for="Ingrediente" required />
-    <button type="submit" class="btn btn-primary mt-2">Găsește rețete</button>
+<hr />
+
+<h1>🤖 Găsește rețete folosind AI</h1>
+
+<form method="post" asp-page-handler="SugereazaRetete" class="mb-4">
+    <label asp-for="Ingrediente" class="form-label">
+        Introdu ingrediente:
+    </label>
+
+    <input asp-for="Ingrediente"
+           class="form-control"
+           placeholder="ex: ceapă, tofu, roșii" />
+
+    <button type="submit"
+            class="btn btn-primary mt-2">
+        Găsește rețete
+    </button>
 </form>
 
 @if (!string.IsNullOrEmpty(Model.RaspunsAI))
 {
-    <h3>Sugestii AI:</h3>
-    <pre>@Model.RaspunsAI</pre>
-    // Sau dacă vrei să-l spargi în HTML:
-    // foreach (var line in Model.RaspunsAI.Split(new[] { '\n' }, StringSplitOptions.RemoveEmptyEntries))
-    // {
-    //     <p>@line</p>
-    // }
+    <div class="alert alert-info mt-4">
+        <h5>🤖 Asistentul FoodWorld recomandă:</h5>
+        <p>@Model.RaspunsAI</p>
+    </div>
+}
+
+@if (Model.RecomandariRetete != null &&
+    Model.RecomandariRetete.Any())
+{
+    <h4 class="mt-4">Rețete recomandate</h4>
+
+    @foreach (var reteta in Model.RecomandariRetete)
+    {
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5>@reteta.Titlu</h5>
+
+                <p>
+                    <strong>Ingrediente:</strong>
+                    @reteta.Ingrediente
+                </p>
+
+                <p>
+                    <strong>Dificultate:</strong>
+                    @reteta.Dificultate
+                </p>
+
+                <p>
+                    <strong>Durată:</strong>
+                    @reteta.DurataMinute minute
+                </p>
+            </div>
+        </div>
+    }
 }

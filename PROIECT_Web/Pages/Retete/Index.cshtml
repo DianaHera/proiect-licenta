@@ -1,58 +1,107 @@
 ﻿@page
 @model FoodWorld.Pages.Retete.IndexModel
+
 @{
-    ViewData["Title"] = "Retete";
+    ViewData["Title"] = "Rețete";
     Layout = "~/Pages/Shared/_Layout.cshtml";
 }
 
-<h1 class="mb-4">Rețete culinare</h1>
+<div class="recipe-hero">
+    <h1>🍳 Rețete FoodWorld</h1>
+    <p>Descoperă rețete delicioase, simple și potrivite pentru orice moment al zilei.</p>
+</div>
 
-<form method="get" class="mb-4">
-    <div class="row g-2">
+<form method="get" class="recipe-filter-form mb-4">
+    <div class="row g-3">
         <div class="col-md-4">
-            <input type="text" name="SearchString" value="@Model.SearchString" class="form-control" placeholder="Cauta retete..." />
+            <input type="text"
+                   name="SearchString"
+                   value="@Model.SearchString"
+                   class="form-control recipe-filter-input"
+                   placeholder="Caută rețete..." />
         </div>
+
         <div class="col-md-3">
-            <select name="CategorieSelectata" class="form-select">
+            <select name="CategorieSelectata"
+                    class="form-select recipe-filter-input">
                 @foreach (var categorie in Model.Categorii)
                 {
-                    <option value="@categorie" selected="@(categorie == Model.CategorieSelectata)">
+                    <option value="@categorie"
+                            selected="@(categorie == Model.CategorieSelectata)">
                         @categorie
                     </option>
                 }
             </select>
         </div>
-        <div class="col-md-2">
-            <select name="SortareData" class="form-select">
-                <option value="Nou" selected="@(Model.SortareData == "Nou")">Cele mai noi</option>
-                <option value="Vechi" selected="@(Model.SortareData == "Vechi")">Cele mai vechi</option>
+
+        <div class="col-md-3">
+            <select name="SortareData"
+                    class="form-select recipe-filter-input">
+                <option value="Nou" selected="@(Model.SortareData == "Nou")">
+                    Cele mai noi
+                </option>
+                <option value="Vechi" selected="@(Model.SortareData == "Vechi")">
+                    Cele mai vechi
+                </option>
             </select>
         </div>
 
-        <div class="col-md-1">
-            <button type="submit" class="btn btn-primary w-100">Filtrează</button>
+        <div class="col-md-2">
+            <button type="submit"
+                    class="btn recipe-filter-btn w-100">
+                Filtrează
+            </button>
         </div>
     </div>
 </form>
 
-
-
-<div class="row">
+<div class="row g-4">
     @foreach (var reteta in Model.Reteta)
     {
-        <div class="col-md-4 mb-4">
-            <a asp-page="./Details" asp-route-id="@reteta.Id" class="text-decoration-none text-dark">
-                <div class="card card-lectie shadow-sm">
-                    <div class="card-body">
-                        <h5 class="card-title">@reteta.Titlu</h5>
-                        <p class="card-text text-truncate" style="max-height: 6rem; overflow: hidden;">
-                            Ingrediente: @reteta.Ingrediente
-                        </p>
+        <div class="col-lg-4 col-md-6">
+            <a asp-page="./Details"
+               asp-route-id="@reteta.Id"
+               class="recipe-card-link">
+
+                <div class="recipe-card">
+
+                    <span class="recipe-badge">
+                        🍽️ Rețetă
+                    </span>
+                    @if (!string.IsNullOrEmpty(reteta.ImagineUrl))
+                    {
+                        <img src="@reteta.ImagineUrl"
+                             class="recipe-image"
+                             alt="@reteta.Titlu" />
+                    }
+                    <h4 class="recipe-card-title">
+                        @reteta.Titlu
+                    </h4>
+
+                    <p class="recipe-card-description">
+                        @(reteta.Ingrediente.Length > 120
+                            ? reteta.Ingrediente.Substring(0, 120) + "..."
+                            : reteta.Ingrediente)
+                    </p>
+
+                    <div class="recipe-card-meta">
+                        <span>⏱ @reteta.DurataMinute min</span>
+                        <span>🔥 @reteta.Dificultate</span>
+                        <span>🍽 @reteta.Portii porții</span>
                     </div>
-                    <div class="card-footer text-muted">
-                        Publicat la: @reteta.DataPublicare.ToString("dd MMMM yyyy")
+
+                    <div class="recipe-card-footer">
+                        <span>
+                            🗓 @reteta.DataPublicare.ToString("dd MMM yyyy")
+                        </span>
+
+                        <span>
+                            → Citește
+                        </span>
                     </div>
+
                 </div>
+
             </a>
         </div>
     }

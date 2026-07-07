@@ -9,8 +9,6 @@ using Microsoft.AspNetCore.Identity;
 using FoodWorld.Data;
 using FoodWorld.Models;
 using Microsoft.AspNetCore.Authorization;
-using DinkToPdf;
-using DinkToPdf.Contracts;
 using System.IO;
 using System.Text.RegularExpressions;
 
@@ -21,7 +19,6 @@ namespace FoodWorld.Pages.Retete
     {
         private readonly FoodWorldContext _context;
         private readonly UserManager<ApplicationUser> _userManager;
-        private readonly IConverter _converter;
 
         public float MedieRating { get; set; }
         public int? RatingUtilizator { get; set; }
@@ -30,11 +27,10 @@ namespace FoodWorld.Pages.Retete
         public Reteta Reteta { get; set; } = default!;
         public List<Comentariu> Comentarii { get; set; } = new();
 
-        public DetailsModel(FoodWorldContext context, UserManager<ApplicationUser> userManager, IConverter converter)
+        public DetailsModel(FoodWorldContext context, UserManager<ApplicationUser> userManager)
         {
             _context = context;
             _userManager = userManager;
-            _converter = converter;
         }
 
         public async Task<IActionResult> OnGetAsync(int? id)
@@ -170,72 +166,6 @@ namespace FoodWorld.Pages.Retete
             return RedirectToPage(new { id });
         }
 
-        public async Task<IActionResult> OnGetExportPdfAsync(int? id)
-        {
-            if (id == null)
-                return NotFound();
-
-            var reteta = await _context.Retete
-                .Include(r => r.ReteteCategorii)
-                .ThenInclude(rc => rc.Categorie)
-                .FirstOrDefaultAsync(r => r.Id == id);
-
-            if (reteta == null)
-                return NotFound();
-
-            var htmlContent = $@"
-<!doctype html>
-<html>
-<head>
-<meta charset=""utf-8"">
-<style>
-body {{ font-family: Arial, sans-serif; }}
-h1 {{ margin-bottom: 10px; }}
-.info {{ margin-bottom: 20px; color:#555; }}
-h3 {{ margin-top: 20px; }}
-p {{ line-height: 1.4; }}
-</style>
-</head>
-
-<body>
-
-<h1>{reteta.Titlu}</h1>
-
-<div class=""info"">
-<strong>Durata:</strong> {reteta.DurataMinute} minute<br>
-<strong>Dificultate:</strong> {reteta.Dificultate}<br>
-<strong>Data publicării:</strong> {reteta.DataPublicare:dd.MM.yyyy}
-</div>
-
-<h3>Ingrediente</h3>
-<p>{reteta.Ingrediente}</p>
-
-<h3>Instrucțiuni</h3>
-<p>{reteta.Instructiuni}</p>
-
-</body>
-</html>";
-
-            var doc = new HtmlToPdfDocument()
-            {
-                GlobalSettings = {
-                    PaperSize = PaperKind.A4,
-                    Orientation = Orientation.Portrait
-                },
-                Objects = {
-                    new ObjectSettings() {
-                        HtmlContent = htmlContent,
-                        WebSettings = { DefaultEncoding = "utf-8" }
-                    }
-                }
-            };
-
-            var pdf = _converter.Convert(doc);
-
-            var safeTitle = string.Concat(reteta.Titlu.Split(Path.GetInvalidFileNameChars()));
-
-            return File(pdf, "application/pdf", $"Reteta-{safeTitle}.pdf");
-        }
 
         [Authorize]
         public async Task<IActionResult> OnPostAddShoppingListAsync()
@@ -251,6 +181,12 @@ p {{ line-height: 1.4; }}
 
             var ingrediente = reteta.Ingrediente.Split('\n');
 
+            string[] unitati =
+            {
+        "g","kg","ml","l","lingura","linguri","lingurita","lingurite",
+        "cana","cani","buc","bucati"
+    };
+
             foreach (var ingredient in ingrediente)
             {
                 var text = ingredient.Trim();
@@ -258,18 +194,30 @@ p {{ line-height: 1.4; }}
                 if (string.IsNullOrWhiteSpace(text))
                     continue;
 
-                var match = Regex.Match(text, @"(\d+)\s*([a-zA-Z]*)\s*(.*)");
-
                 int cantitate = 1;
                 string unitate = "";
-                string numeIngredient = text.ToLower();
+                string numeIngredient = text;
 
-                if (match.Success)
+                var parts = text.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+
+                if (parts.Length > 1 && int.TryParse(parts[0], out int nr))
                 {
-                    int.TryParse(match.Groups[1].Value, out cantitate);
-                    unitate = match.Groups[2].Value.Trim();
-                    numeIngredient = match.Groups[3].Value.Trim().ToLower();
+                    cantitate = nr;
+
+                    if (parts.Length > 2 &&
+                        unitati.Contains(parts[1].ToLower()))
+                    {
+                        unitate = parts[1];
+
+                        numeIngredient = string.Join(" ", parts.Skip(2));
+                    }
+                    else
+                    {
+                        numeIngredient = string.Join(" ", parts.Skip(1));
+                    }
                 }
+
+                numeIngredient = numeIngredient.Trim().ToLower();
 
                 var existent = await _context.ShoppingItems
                     .FirstOrDefaultAsync(s =>
@@ -295,7 +243,7 @@ p {{ line-height: 1.4; }}
 
             await _context.SaveChangesAsync();
 
-            return RedirectToPage(new { id = id });
+            return RedirectToPage(new { id });
         }
     }
 }

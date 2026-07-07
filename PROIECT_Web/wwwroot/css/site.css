@@ -13,14 +13,32 @@ html {
 }
 
 html {
-  position: relative;
   min-height: 100%;
 }
 
 body {
-  margin-bottom: 60px;
+  margin-bottom: 0px;
 }
- 
+
+footer {
+    margin-top: auto;
+    padding: 18px 0;
+    background: linear-gradient(90deg, #66bb6a, #81c784);
+    color: white;
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,.15);
+    box-shadow: 0 -5px 20px rgba(0,0,0,.12);
+}
+
+    footer a {
+        color: white;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
 
                 /*SHOPPING LIST*/
 .shopping-card {
@@ -189,4 +207,667 @@ body {
 .rating-select {
     padding: 5px;
     border-radius: 5px;
+}
+
+/*-------------------CHAT-------------------------*/
+.messenger-container {
+    display: flex;
+    height: 80vh;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #f5f6fa;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.chat-sidebar {
+    width: 280px;
+    background: #ffffff;
+    border-right: 1px solid #e5e5e5;
+    padding: 20px;
+}
+
+    .chat-sidebar h3 {
+        margin-bottom: 20px;
+    }
+
+.conversation-item {
+    display: block;
+    padding: 14px;
+    margin-bottom: 8px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #222;
+    background: #f1f2f6;
+}
+
+    .conversation-item:hover {
+        background: #e4e6eb;
+    }
+
+.chat-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+}
+
+.chat-header {
+    padding: 18px 24px;
+    border-bottom: 1px solid #e5e5e5;
+    background: #ffffff;
+}
+
+.messages-list {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 24px;
+    overflow-y: auto;
+    background: #f7f8fb;
+}
+
+.message-bubble {
+    max-width: 60%;
+    padding: 12px 16px;
+    border-radius: 18px;
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+    .message-bubble small {
+        display: block;
+        margin-top: 4px;
+        font-size: 11px;
+        opacity: 0.7;
+    }
+
+.my-message {
+    align-self: flex-end;
+    background: #0084ff;
+    color: white;
+    border-bottom-right-radius: 5px;
+}
+
+.other-message {
+    align-self: flex-start;
+    background: #e4e6eb;
+    color: #222;
+    border-bottom-left-radius: 5px;
+}
+
+.chat-input-area {
+    display: flex;
+    gap: 10px;
+    padding: 16px;
+    border-top: 1px solid #e5e5e5;
+    background: #ffffff;
+}
+
+    .chat-input-area input {
+        flex: 1;
+        border: none;
+        background: #f1f2f6;
+        border-radius: 999px;
+        padding: 14px 18px;
+        outline: none;
+    }
+
+    .chat-input-area button {
+        border: none;
+        background: #0084ff;
+        color: white;
+        padding: 12px 22px;
+        border-radius: 999px;
+        cursor: pointer;
+        font-weight: 600;
+    }
+
+        .chat-input-area button:hover {
+            background: #006edc;
+        }
+
+.empty-chat {
+    margin: auto;
+    font-size: 20px;
+    color: #777;
+}
+
+/*------------------CHAT MESAJE----------------------*/
+.start-chat-btn {
+    border: none;
+    background: #0084ff;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+    .start-chat-btn:hover {
+        background: #006edc;
+    }
+
+.conversation-username {
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.conversation-last-message {
+    font-size: 13px;
+    opacity: 0.7;
+}
+
+.conversation-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.unread-badge {
+    background: #0084ff;
+    color: white;
+    min-width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 0 6px;
+}
+
+.typing-indicator {
+    padding: 6px 24px;
+    font-size: 13px;
+    color: #777;
+    min-height: 24px;
+    font-style: italic;
+}
+
+.online-status {
+    color: #31a24c;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.offline-status {
+    color: #777;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.chat-navbar-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    text-decoration: none;
+}
+
+.chat-icon {
+    font-size: 22px;
+}
+
+.global-unread-badge {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: #dc3545;
+    color: white;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.chat-toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #222;
+    color: white;
+    padding: 14px 18px;
+    border-radius: 12px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+    z-index: 999999;
+}
+
+    .chat-toast.show {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+.reply-preview {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f0f2f5;
+    border-left: 4px solid #0084ff;
+    margin: 10px;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+    .reply-preview button {
+        border: none;
+        background: transparent;
+        cursor: pointer;
+    }
+
+.reply-reference {
+    background: rgba(0,0,0,0.05);
+    padding: 6px;
+    margin-bottom: 6px;
+    border-left: 3px solid #0084ff;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+
+/* LESSON ACTIONS */
+
+.lesson-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 25px 0;
+    flex-wrap: wrap;
+}
+
+.favorite-lesson-btn {
+    border: none;
+    background: #ffe7ee;
+    color: #d63384;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.lesson-rating-select {
+    width: 110px;
+}
+
+.favorite-lesson-btn {
+    border: none;
+    background: #ffe7ee;
+    color: #d63384;
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+    .favorite-lesson-btn:hover {
+        background: #ffd5e3;
+    }
+
+.lesson-rating-select {
+    width: 130px;
+    display: inline-block;
+    margin-right: 10px;
+}
+
+.lesson-submit-btn {
+    background: #2e8b57;
+    color: white;
+    border: none;
+}
+
+    .lesson-submit-btn:hover {
+        background: #257349;
+        color: white;
+    }
+
+/* COMMENTS */
+
+.comments-container {
+    margin-top: 20px;
+}
+
+.comment-card {
+    background: white;
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 12px rgba(0,0,0,.06);
+}
+
+.comment-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.comment-author {
+    font-weight: 700;
+}
+
+.comment-date {
+    color: #888;
+    font-size: .85rem;
+}
+
+.comment-body {
+    line-height: 1.7;
+}
+
+.comment-input {
+    border-radius: 14px;
+    min-height: 80px;
+    padding: 16px;
+    resize: vertical;
+}
+
+.comment-btn {
+    margin-top: 10px;
+    background: #2e8b57;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+    .comment-btn:hover {
+        background: #257349;
+    }
+
+.lesson-content-card {
+    background: white;
+    border-radius: 18px;
+    padding: 30px;
+    margin: 25px 0;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+    .lesson-content-card p {
+        margin: 0;
+        line-height: 1.9;
+        font-size: 1.05rem;
+        color: #333;
+        white-space: pre-line;
+    }
+.lesson-card {
+    background: white;
+    border-radius: 18px;
+    padding: 22px;
+    height: 100%;
+    box-shadow: 0 6px 18px rgba(0,0,0,.08);
+    transition: all .25s ease;
+}
+
+    .lesson-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 30px rgba(0,0,0,.12);
+    }
+    .lesson-card h4 {
+        font-weight: 700;
+        margin-bottom: 12px;
+        color: #5a005a;
+    }
+    .lesson-card p {
+        color: #555;
+        line-height: 1.6;
+        min-height: 70px;
+    }
+.lesson-card-footer {
+    margin-top: 15px;
+    padding-top: 12px;
+    border-top: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.lesson-badge {
+    background: #eef8ff;
+    color: #2f7ed8;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: .85rem;
+    font-weight: 600;
+}
+
+.lesson-hero {
+    background: linear-gradient(135deg,#2e8b57,#43b97f);
+    color: white;
+    padding: 50px;
+    border-radius: 20px;
+    text-align: center;
+}
+
+    .lesson-hero h1 {
+        font-size: 3rem;
+        font-weight: 700;
+    }
+
+    .lesson-hero p {
+        font-size: 1.1rem;
+        opacity: .95;
+    }
+
+/* RECIPE INDEX MODERN */
+
+.recipe-hero {
+    background: linear-gradient(135deg, #2e8b57, #43b97f);
+    color: white;
+    border-radius: 24px;
+    padding: 42px;
+    text-align: center;
+    margin-bottom: 35px;
+    box-shadow: 0 10px 25px rgba(0,0,0,.10);
+}
+
+    .recipe-hero h1 {
+        font-size: 2.8rem;
+        font-weight: 800;
+        margin-bottom: 10px;
+    }
+
+    .recipe-hero p {
+        margin: 0;
+        font-size: 1.05rem;
+    }
+
+.recipe-filter-form {
+    margin-bottom: 28px;
+}
+
+.recipe-filter-input {
+    border-radius: 12px;
+    padding: 10px 14px;
+}
+
+.recipe-filter-btn {
+    background: #2e8b57;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-weight: 600;
+}
+
+    .recipe-filter-btn:hover {
+        background: #257349;
+        color: white;
+    }
+
+.recipe-card-link {
+    text-decoration: none;
+    color: inherit;
+}
+
+.recipe-card {
+    background: white;
+    border-radius: 18px;
+    padding: 22px;
+    height: 100%;
+    box-shadow: 0 6px 18px rgba(0,0,0,.08);
+    transition: all .25s ease;
+}
+
+    .recipe-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 30px rgba(0,0,0,.12);
+    }
+
+.recipe-badge {
+    display: inline-block;
+    background: #eef8ff;
+    color: #2f7ed8;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: .85rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.recipe-card-title {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #5a005a;
+    margin-bottom: 12px;
+}
+
+.recipe-card-description {
+    color: #555;
+    line-height: 1.6;
+    min-height: 78px;
+    margin-bottom: 15px;
+}
+
+.recipe-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+    .recipe-card-meta span {
+        background: #f7f7f7;
+        border-radius: 999px;
+        padding: 5px 10px;
+        font-size: .85rem;
+        color: #5a005a;
+    }
+
+.recipe-card-footer {
+    border-top: 1px solid #eee;
+    padding-top: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #0056b3;
+    font-size: .9rem;
+}
+.recipe-image {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 14px;
+    margin-bottom: 15px;
+}
+.recipe-details-image {
+    width: 100%;
+    max-height: 450px;
+    object-fit: cover;
+    border-radius: 18px;
+    margin-bottom: 25px;
+}
+
+/* ================= PRINT RECIPE ================= */
+
+@media print {
+
+    @page {
+        margin: 1.5cm;
+    }
+
+    body {
+        margin: 0;
+        background: white !important;
+        color: black;
+    }
+
+    nav,
+    footer,
+    .navbar,
+    .recipe-actions,
+    form,
+    .shopping-btn,
+    .btn,
+    .card-rating,
+    .comment-box,
+    textarea,
+    input,
+    select,
+    label {
+        display: none !important;
+    }
+
+    .container,
+    .container-fluid {
+        width: 100%;
+        max-width: 100%;
+        padding: 0;
+        margin: 0;
+    }
+
+    .recipe-title {
+        font-size: 32px;
+        margin-bottom: 10px;
+    }
+
+    .recipe-author {
+        margin-bottom: 20px;
+        color: #555;
+    }
+
+    .recipe-meta {
+        margin-bottom: 30px;
+    }
+
+    .recipe-grid {
+        display: block;
+    }
+
+    .ingredients-card,
+    .instructions-card {
+        background: white !important;
+        box-shadow: none !important;
+        border: 1px solid #ddd;
+        padding: 20px;
+        margin-bottom: 25px;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .recipe-details-image {
+        width: 100%;
+        max-height: 400px;
+        object-fit: cover;
+        margin-bottom: 25px;
+        page-break-inside: avoid;
+    }
+
+    h1, h2, h3 {
+        page-break-after: avoid;
+    }
+
+    ul,
+    ol,
+    li {
+        page-break-inside: avoid;
+    }
 }

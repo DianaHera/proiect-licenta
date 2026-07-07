@@ -40,6 +40,15 @@
                         </form>
                     }
                 </div>
+                <form method="post" action="/Chat/StartConversation" class="d-inline">
+                    @Html.AntiForgeryToken()
+
+                    <input type="hidden" name="otherUserId" value="@u.Id" />
+
+                    <button type="submit" class="start-chat-btn">
+                        Message
+                    </button>
+                </form>
             </div>
         }
     </div>

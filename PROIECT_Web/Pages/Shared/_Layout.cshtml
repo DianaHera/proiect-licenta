@@ -10,6 +10,8 @@
     <link rel="stylesheet" href="~/FoodWorld.styles.css" asp-append-version="true" />
 
 
+
+
     <style>
         :root {
             --culoare1: #A6F0D5;
@@ -29,18 +31,44 @@
 
         body {
             font-family: 'Segoe UI', sans-serif;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
             background-color: var(--culoare-deschisa);
             color: var(--culoare-text);
-            padding-left: var(--spatiere);
-            padding-right: var(--spatiere);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
         }
 
         main {
             flex: 1;
         }
+
+            main.container {
+                padding-left: var(--spatiere);
+                padding-right: var(--spatiere);
+                padding-top: 30px;
+                padding-bottom: 30px;
+            }
+
+        footer {
+            margin-top: auto;
+            width: 100%;
+            background: linear-gradient(90deg,#66bb6a,#81c784);
+            color: white;
+            padding: 18px 0;
+            text-align: center;
+            box-shadow: 0 -5px 18px rgba(0,0,0,.12);
+        }
+
+            footer a {
+                color: white;
+                font-weight: 600;
+            }
+
+                footer a:hover {
+                    text-decoration: underline;
+                }
 
         h1, h2, h3, h4 {
             color: var(--culoare-text);
@@ -56,6 +84,7 @@
                 color: var(--culoare-text-selectat);
                 text-decoration: underline;
             }
+
 
         button, .btn-primary {
             background-color: var(--culoare2);
@@ -113,13 +142,7 @@
                 color: var(--culoare5);
             }
 
-        footer {
-            background-color: var(--culoare1);
-            color: var(--culoare-text);
-            text-align: center;
-            /*padding: 1rem 0;*/
-            border-top: 1px solid var(--culoare3);
-        }
+
         /* Bula individuală de comentariu */
         .comment-box {
             background-color: #ffffff;
@@ -401,6 +424,18 @@
                         @if (User.Identity?.IsAuthenticated ?? false)
                         {
                             <li class="nav-item">
+                                <a asp-page="/Chat/Index" class="nav-link chat-navbar-link">
+
+                                    <span class="chat-icon">💬</span>
+
+                                    <span id="globalUnreadBadge"
+                                          class="global-unread-badge"
+                                          style="display:none;">
+                                    </span>
+
+                                </a>
+                            </li>
+                            <li class="nav-item">
                                 <a class="nav-link text-dark" asp-page="/Profile/Index">Profil</a>
                             </li>
                             <li class="nav-item">
@@ -430,15 +465,24 @@
         @RenderBody()
     </main>
 
-    <footer class="mt-auto">
+    <footer>
         <div class="container">
-            &copy; 2025 - PROIECT_Web - <a asp-page="/Privacy" class="text-muted">Privacy</a>
+            &copy; @DateTime.Now.Year
+            <strong>FoodWorld</strong>
+            &nbsp;|&nbsp;
+            <a asp-area="" asp-page="/Privacy">
+                Privacy Policy
+            </a>
         </div>
     </footer>
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.7/signalr.min.js"></script>
+    <script src="~/lib/microsoft/signalr/dist/browser/signalr.js"></script>
+    <script src="~/js/notifications.js" asp-append-version="true"></script>
+
 
     @await RenderSectionAsync("Scripts", required: false)
     <script>

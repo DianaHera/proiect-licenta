@@ -1,6 +1,8 @@
 ﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using FoodWorld.Models;
+using System.Reflection.Emit;
+
 
 namespace FoodWorld.Data
 {
@@ -20,6 +22,8 @@ namespace FoodWorld.Data
         public DbSet<Rating> Ratinguri { get; set; } = default!;
         public DbSet<Follow> Follows { get; set; } = default!;
         public DbSet<ShoppingItem> ShoppingItems { get; set; }
+        public DbSet<Conversation> Conversations { get; set; }
+        public DbSet<UserMessage> UserMessages { get; set; }
 
 
         protected override void OnModelCreating(ModelBuilder builder)
@@ -51,7 +55,7 @@ namespace FoodWorld.Data
             );
 
             builder.Entity<Follow>()
-        .HasKey(f => new { f.FollowerId, f.FolloweeId });
+                .HasKey(f => new { f.FollowerId, f.FolloweeId });
 
             builder.Entity<Follow>()
                 .HasOne(f => f.Follower)
@@ -64,6 +68,12 @@ namespace FoodWorld.Data
                 .WithMany(u => u.Followers)
                 .HasForeignKey(f => f.FolloweeId)
                 .OnDelete(DeleteBehavior.NoAction);
+
+            builder.Entity<UserMessage>()
+                .HasOne(m => m.ReplyToMessage)
+                .WithMany()
+                .HasForeignKey(m => m.ReplyToMessageId)
+                .OnDelete(DeleteBehavior.Restrict);
         }
     }
 }

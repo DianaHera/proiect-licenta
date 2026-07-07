@@ -5,7 +5,16 @@
     Layout = "~/Pages/Shared/_Layout.cshtml";
 }
 
-<h1 class="mb-4">Lecții despre nutriție și bucătărie</h1>
+<div class="lesson-hero mb-5">
+
+    <h1>📚 Centrul de învățare FoodWorld</h1>
+
+    <p>
+        Descoperă lecții despre nutriție,
+        alimentație sănătoasă și tehnici culinare.
+    </p>
+
+</div>
 
 <form method="get" class="mb-4">
     <div class="input-group">
@@ -16,17 +25,39 @@
 <div class="row">
     @foreach (var lectie in Model.Lectie)
     {
-        <div class="col-md-4 mb-4">
-            <a asp-page="./Details" asp-route-id="@lectie.Id" class="text-decoration-none text-dark">
-                <div class="card card-lectie shadow-sm">
-                    <div class="card-body">
-                        <h5 class="card-title">@lectie.Titlu</h5>
-                        <p class="card-text text-truncate" style="max-height: 6rem; overflow: hidden;">@lectie.Continut</p>
+        <div class="col-lg-4 col-md-6 mb-4">
+            <a asp-page="./Details"
+               asp-route-id="@lectie.Id"
+               class="lesson-card-link">
+
+                <div class="lesson-card">
+
+                    <div class="lesson-card-header">
+                        <span class="lesson-badge">📚 Lecție</span>
                     </div>
-                    <div class="card-footer text-muted text-center">
-                        Publicat la: @lectie.DataPublicare.ToString("dd MMMM yyyy")
+
+                    <div class="lesson-card-body">
+                        <h4>@lectie.Titlu</h4>
+
+                        <p>
+                            @(lectie.Continut.Length > 120
+                                ? lectie.Continut.Substring(0, 120) + "..."
+                                : lectie.Continut)
+                        </p>
                     </div>
+
+                    <div class="lesson-card-footer">
+                        <span>
+                            📅 @lectie.DataPublicare.ToString("dd MMM yyyy")
+                        </span>
+
+                        <span>
+                            ➜ Citește
+                        </span>
+                    </div>
+
                 </div>
+
             </a>
         </div>
     }

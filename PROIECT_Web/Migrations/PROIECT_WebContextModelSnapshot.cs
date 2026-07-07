@@ -181,6 +181,30 @@ namespace FoodWorld.Migrations
                     b.ToTable("Comentarii");
                 });
 
+            modelBuilder.Entity("FoodWorld.Models.Conversation", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("User1Id")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("User2Id")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Conversations");
+                });
+
             modelBuilder.Entity("FoodWorld.Models.Favorite", b =>
                 {
                     b.Property<int>("Id")
@@ -305,6 +329,9 @@ namespace FoodWorld.Migrations
                     b.Property<int>("DurataMinute")
                         .HasColumnType("int");
 
+                    b.Property<string>("ImagineUrl")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Ingrediente")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -377,6 +404,56 @@ namespace FoodWorld.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("ShoppingItems");
+                });
+
+            modelBuilder.Entity("FoodWorld.Models.UserMessage", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ConversationId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("EditedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsEdited")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsRead")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("ReceiverId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("ReplyToMessageId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("SenderId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("SentAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ConversationId");
+
+                    b.HasIndex("ReplyToMessageId");
+
+                    b.ToTable("UserMessages");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
@@ -617,6 +694,24 @@ namespace FoodWorld.Migrations
                     b.Navigation("Reteta");
                 });
 
+            modelBuilder.Entity("FoodWorld.Models.UserMessage", b =>
+                {
+                    b.HasOne("FoodWorld.Models.Conversation", "Conversation")
+                        .WithMany("Messages")
+                        .HasForeignKey("ConversationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("FoodWorld.Models.UserMessage", "ReplyToMessage")
+                        .WithMany()
+                        .HasForeignKey("ReplyToMessageId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Conversation");
+
+                    b.Navigation("ReplyToMessage");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
                 {
                     b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
@@ -682,6 +777,11 @@ namespace FoodWorld.Migrations
             modelBuilder.Entity("FoodWorld.Models.Categorie", b =>
                 {
                     b.Navigation("ReteteCategorii");
+                });
+
+            modelBuilder.Entity("FoodWorld.Models.Conversation", b =>
+                {
+                    b.Navigation("Messages");
                 });
 
             modelBuilder.Entity("FoodWorld.Models.Reteta", b =>

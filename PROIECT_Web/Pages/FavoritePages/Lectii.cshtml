@@ -1,36 +1,68 @@
 ﻿@page
 @model FoodWorld.Pages.FavoritePages.LectiiModel
+
 @{
-    ViewData["Title"] = "Lectii Favorite";
+    ViewData["Title"] = "Lecții Favorite";
     Layout = "~/Pages/Shared/_Layout.cshtml";
 }
 
-<h1 class="mb-4">Lecțiile mele favorite</h1>
+<div class="lesson-hero">
+    <h1>📚 Lecțiile mele favorite</h1>
+    <p>Toate lecțiile salvate pentru mai târziu.</p>
+</div>
 
 @if (Model.Lectii.Any())
 {
-    <div class="row">
+    <div class="row g-4">
+
         @foreach (var lectie in Model.Lectii)
         {
-            <div class="col-md-4 mb-4">
-                <a asp-page="/Lectii/Details" asp-route-id="@lectie.Id" class="text-decoration-none text-dark">
-                    <div class="card card-lectie shadow-sm">
-                        <div class="card-body">
-                            <h5 class="card-title">@lectie.Titlu</h5>
-                            <p class="card-text text-truncate" style="max-height: 6rem; overflow: hidden;">
-                                @lectie.Continut
-                            </p>
+            <div class="col-lg-4 col-md-6">
+
+                <a asp-page="/Lectii/Details"
+                   asp-route-id="@lectie.Id"
+                   class="text-decoration-none">
+
+                    <div class="lesson-card">
+
+                        <span class="lesson-badge">
+                            📚 Favorită
+                        </span>
+
+                        <h4>
+                            @lectie.Titlu
+                        </h4>
+
+                        <p>
+                            @(lectie.Continut.Length > 150
+                                ? lectie.Continut.Substring(0, 150) + "..."
+                                : lectie.Continut)
+                        </p>
+
+                        <div class="lesson-card-footer">
+
+                            <span>
+                                📅 @lectie.DataPublicare.ToString("dd MMM yyyy")
+                            </span>
+
+                            <span>
+                                Vezi →
+                            </span>
+
                         </div>
-                        <div class="card-footer text-muted">
-                            Publicat la: @lectie.DataPublicare.ToString("dd MMMM yyyy")
-                        </div>
+
                     </div>
+
                 </a>
+
             </div>
         }
+
     </div>
 }
 else
 {
-    <p class="text-muted">Nu sunt favorite.</p>
+    <div class="alert alert-light text-center shadow-sm rounded-4 p-5">
+        <h4>📚 Nu ai încă lecții favorite.</h4>
+    </div>
 }

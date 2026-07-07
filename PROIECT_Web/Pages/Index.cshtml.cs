@@ -1,50 +1,51 @@
-using Microsoft.AspNetCore.Mvc;
+ï»¿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using FoodWorld.Data;
 using FoodWorld.Models;
-using FoodWorld.Service; // Asigurã-te cã ai acces la namespace-ul AIService
-using System.Collections.Generic; // Asigurã-te cã ai acest namespace
-using System.Linq; // Asigurã-te cã ai acest namespace
-using System.Threading.Tasks; // Asigurã-te cã ai acest namespace
+using FoodWorld.Services;
+using System.Linq;
 
 namespace FoodWorld.Pages
 {
     public class IndexModel : PageModel
     {
         private readonly FoodWorldContext _context;
-        private readonly IConfiguration _configuration; // Pãstreazã dacã ai nevoie de el
-        private readonly AIService _aiService; // Serviciul AI injectat
+        private readonly IConfiguration _configuration;
+        private readonly OllamaService _aiService;
 
-        // Constructorul prime?te acum AIService prin injec?ie de dependen?e
-        public IndexModel(FoodWorldContext context, IConfiguration configuration, AIService aiService)
+        public IndexModel(
+            FoodWorldContext context,
+            IConfiguration configuration,
+            OllamaService aiService)
         {
             _context = context;
             _configuration = configuration;
-            _aiService = aiService; // Asignãm instan?a serviciului AI
+            _aiService = aiService;
         }
 
         [BindProperty]
-        public string? Ingrediente { get; set; }
+        public string Ingrediente { get; set; }
 
         public List<Reteta> RecomandariRetete { get; set; } = new();
 
-        // Am schimbat RaspunsAI din List<string> în string pentru cã AIService returneazã un singur string.
-        // Apoi, în HTML, va trebui sã afi?ezi acest string brut, sau sã îl parsezi client-side.
-        // Dacã vrei sã-l parsezi server-side, va trebui sã adaptezi logica aici.
-        public string RaspunsAI { get; set; } = string.Empty;
+        public string? RaspunsAI { get; set; }
 
         public async Task<IActionResult> OnPostSugereazaRetete()
         {
             if (string.IsNullOrWhiteSpace(Ingrediente))
             {
-                ModelState.AddModelError(string.Empty, "Te rog introdu ingrediente pentru a genera re?ete.");
+                ModelState.AddModelError(
+                    string.Empty,
+                    "Te rog introdu ingrediente pentru a genera recomandÄƒri.");
+
                 return Page();
             }
 
-            // Logica existentã pentru recomandãri din baza de date
             var ingredienteList = Ingrediente
-                .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+                .Split(',',
+                    StringSplitOptions.RemoveEmptyEntries |
+                    StringSplitOptions.TrimEntries)
                 .Select(i => i.ToLower())
                 .ToList();
 
@@ -55,30 +56,56 @@ namespace FoodWorld.Pages
                 {
                     Reteta = r,
                     Scor = ingredienteList.Count(i =>
-                        r.Ingrediente?.ToLower().Contains(i) == true)
+                        r.Ingrediente != null &&
+                        r.Ingrediente.ToLower().Contains(i))
                 })
                 .Where(x => x.Scor > 0)
                 .OrderByDescending(x => x.Scor)
-                .Take(3)
+                .Take(5)
                 .Select(x => x.Reteta)
                 .ToList();
 
-            // Aici apelãm serviciul AI pentru sugestii
-            RaspunsAI = await _aiService.SugereazaReteteAsync(Ingrediente);
+ 
 
-            // Dacã vrei sã transformi RaspunsAI într-o List<string> pe server-side
-            // po?i face a?a, presupunând cã AI-ul le separã prin linii noi:
-            // public List<string> RaspunsAIList { get; set; } = new();
-            // RaspunsAIList = RaspunsAI.Split(new[] { '\n', '\r' }, StringSplitOptions.RemoveEmptyEntries)
-            //                            .ToList();
-            // Apoi în Razor, iterezi prin RaspunsAIList.
+                            var prompt = $@"
+                You are a cooking assistant.
+
+                User ingredients:
+                {Ingrediente}
+
+                Recipes found in the database:
+
+                {string.Join("\n\n",
+                            RecomandariRetete.Select(r =>
+                                $@"Title: {r.Titlu}
+                Ingredients: {r.Ingrediente}
+                Difficulty: {r.Dificultate}
+                Duration: {r.DurataMinute} minutes"))}
+
+                Recommend the best recipe you find in the data base for the user.
+                If you find one that matches recommend that one, but don't write the whole recipe, just the title and a short description of why you think it's a good match.
+                If you can't find one that matches all ingredients, recommend the one that matches the most.
+                Mentiion an altertnative if you think it's relevant.
+                
+
+                Answer in English.
+                Keep the answer under 4 sentences.
+                ";
+
+            try
+            {
+                RaspunsAI = await _aiService.Generate(prompt);
+            }
+            catch (Exception ex)
+            {
+                RaspunsAI = $"Eroare AI: {ex.Message}";
+            }
 
             return Page();
         }
 
         public void OnGet()
         {
-            // Metoda OnGet se executã la prima încãrcare a paginii
         }
     }
 }

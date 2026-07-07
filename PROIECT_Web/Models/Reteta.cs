@@ -17,14 +17,24 @@ namespace FoodWorld.Models
         public string? Instructiuni { get; set; }
 
         [Display(Name = "Data publicării")]
+
         public DateTime DataPublicare { get; set; } = DateTime.Now;
+
         public string? Categorie { get; set; } // ex: „Desert”, „Aperitiv”, „Vegan”
+
         public ICollection<RetetaCategorie> ReteteCategorii { get; set; } = new List<RetetaCategorie>();
+
         public string? UserId { get; set; }
+
         public ApplicationUser? User { get; set; }
+
         public int DurataMinute { get; set; }
+
         public Dificultate Dificultate { get; set; }
+
         public int Portii { get; set; }
+
+        public string? ImagineUrl { get; set; }
 
 
     }

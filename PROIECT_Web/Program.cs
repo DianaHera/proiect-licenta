@@ -1,15 +1,17 @@
-﻿using DinkToPdf;
-using DinkToPdf.Contracts;
-using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using FoodWorld.Data;
 using FoodWorld.Models;
+using FoodWorld.Hubs;
+using FoodWorld.Services;
 using System.Runtime.InteropServices;
 
 var builder = WebApplication.CreateBuilder(args);
 
 var connectionString = builder.Configuration.GetConnectionString("FoodWorldContextConnection")
     ?? throw new InvalidOperationException("Connection string 'FoodWorldContextConnection' not found.");
+
+builder.Services.AddSignalR();
 
 builder.Services.AddDbContext<FoodWorldContext>(options =>
     options.UseSqlServer(connectionString));
@@ -33,17 +35,16 @@ builder.Services.AddAuthorization(options =>
 });
 
 // Services
-builder.Services.AddScoped<FoodWorld.Service.AIService>();
+builder.Services.AddHttpClient<FoodWorld.Services.OllamaService>();
 
-// DinkToPdf
-// IMPORTANT: funcționează doar dacă ai librăria nativă (ex: pachetul DinkToPdfIncludesDependencies) și rulezi x64.
-builder.Services.AddSingleton<IConverter>(new SynchronizedConverter(new PdfTools()));
 
 // Razor Pages + protejăm folderul /Admin cu o politică de autorizare
 builder.Services.AddRazorPages(options =>
 {
     options.Conventions.AuthorizeFolder("/Admin", "AdminOnly");
 });
+
+builder.Services.AddControllers();
 
 var app = builder.Build();
 
@@ -70,5 +71,8 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapRazorPages();
+app.MapControllers();
+app.MapHub<ChatHub>("/chatHub");
+
 
 app.Run();

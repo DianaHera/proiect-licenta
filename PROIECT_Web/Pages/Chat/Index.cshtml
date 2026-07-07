@@ -1,0 +1,189 @@
+﻿@page
+@model FoodWorld.Pages.Chat.IndexModel
+
+<div class="messenger-container">
+
+    <!-- SIDEBAR -->
+    <div class="chat-sidebar">
+
+        <h3>Chats</h3>
+
+        @foreach (var conversation in Model.Conversations)
+        {
+            <a class="conversation-item"
+               href="/Chat?conversationId=@conversation.ConversationId">
+
+                <div class="conversation-header">
+                    <div class="conversation-username">
+                        @conversation.Username
+                    </div>
+
+                    @if (conversation.UnreadCount > 0)
+                    {
+                        <span class="unread-badge">
+                            @conversation.UnreadCount
+                        </span>
+                    }
+                </div>
+
+                <div class="conversation-last-message">
+                    @conversation.LastMessage
+                </div>
+
+            </a>
+        }
+
+    </div>
+
+    <!-- CHAT -->
+    <div class="chat-main">
+
+        @if (Model.SelectedConversationId == 0)
+        {
+            <div class="empty-chat">
+                Selectează o conversație.
+            </div>
+        }
+        else
+        {
+            <div class="chat-header">
+
+                <div>
+
+                    <strong>
+                        Conversation #@Model.SelectedConversationId
+                    </strong>
+
+
+                </div>
+
+            </div>
+
+            <div id="typingIndicator"
+                 class="typing-indicator">
+            </div>
+
+            <div id="messagesList"
+                 class="messages-list">
+
+                @foreach (var message in Model.Messages)
+                {
+                    var cssClass =
+                    message.SenderId == Model.CurrentUserId
+                    ? "my-message"
+                    : "other-message";
+
+                    <div class="message-bubble @cssClass"
+                         data-message-id="@message.Id">
+
+                        <div class="message-text">
+
+                            @if (message.IsDeleted)
+                            {
+                                <i>This message was deleted</i>
+                            }
+                            else
+                            {
+                                @if (message.ReplyToMessage != null)
+                                {
+                                    <div class="reply-reference">
+
+                                        ↳ @message.ReplyToMessage.Text
+
+                                    </div>
+                                }
+                                @message.Text
+
+                                @if (message.IsEdited)
+                                {
+                                    <small class="edited-label">
+                                        (edited)
+                                    </small>
+                                }
+                            }
+
+                        </div>
+
+                        <small>
+                            @message.SentAt.ToString("HH:mm")
+                        </small>
+
+                        @if (message.SenderId == Model.CurrentUserId)
+                        {
+                            <div class="message-actions">
+
+                                <button type="button"
+                                        onclick="editMessage(@message.Id)">
+                                    Edit
+                                </button>
+
+                                <button type="button"
+                                        onclick="deleteMessage(@message.Id)">
+                                    Delete
+                                </button>
+
+                                <button type="button"
+                                        onclick="replyToMessage(
+                                        @message.Id,
+                                        '@message.Text.Replace("'", "\\'")')">
+                                    Reply
+                                </button>
+
+                            </div>
+                        }
+
+                    </div>
+                }
+
+            </div>
+
+            <div class="chat-input-area">
+
+                <input type="text"
+                       id="messageInput"
+                       placeholder="Scrie un mesaj..." />
+
+                <button id="sendButton">
+                    Send
+                </button>
+
+            </div>
+        }
+
+    </div>
+
+</div>
+
+<input type="hidden"
+       id="conversationId"
+       value="@Model.SelectedConversationId" />
+
+<input type="hidden"
+       id="senderId"
+       value="@Model.CurrentUserId" />
+
+<input type="hidden"
+       id="receiverId"
+       value="@Model.ReceiverId" />
+
+<div id="replyPreview"
+     class="reply-preview"
+     style="display:none;">
+
+    <span id="replyPreviewText"></span>
+
+    <button type="button"
+            onclick="cancelReply()">
+        ✕
+    </button>
+
+</div>
+
+<input type="hidden"
+       id="replyToMessageId"
+       value="" />
+
+@section Scripts
+{
+    <script src="~/js/chat.js"></script>
+}

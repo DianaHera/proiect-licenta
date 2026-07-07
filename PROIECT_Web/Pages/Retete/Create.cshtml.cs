@@ -10,6 +10,7 @@ using FoodWorld.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Hosting;
 
 namespace FoodWorld.Pages.Retete
 {
@@ -18,11 +19,16 @@ namespace FoodWorld.Pages.Retete
     {
         private readonly FoodWorldContext _context;
         private readonly UserManager<ApplicationUser> _userManager;
+        private readonly IWebHostEnvironment _environment;
 
-        public CreateModel(FoodWorldContext context, UserManager<ApplicationUser> userManager)
+        public CreateModel(
+            FoodWorldContext context,
+            UserManager<ApplicationUser> userManager,
+            IWebHostEnvironment environment)
         {
             _context = context;
             _userManager = userManager;
+            _environment = environment;
         }
 
         public MultiSelectList CategoriiDisponibile { get; set; } = default!;
@@ -35,6 +41,9 @@ namespace FoodWorld.Pages.Retete
 
         [BindProperty]
         public Reteta Reteta { get; set; } = default!;
+
+        [BindProperty]
+        public IFormFile? ImagineFisier { get; set; }
 
         public async Task<IActionResult> OnGetAsync()
         {
@@ -68,6 +77,33 @@ namespace FoodWorld.Pages.Retete
                     }).ToList();
 
                 return Page();
+            }
+
+            if (ImagineFisier != null)
+            {
+                var uploadsFolder = Path.Combine(
+                    _environment.WebRootPath,
+                    "uploads",
+                    "retete");
+
+                Directory.CreateDirectory(uploadsFolder);
+
+                var fileName =
+                    Guid.NewGuid() +
+                    Path.GetExtension(ImagineFisier.FileName);
+
+                var filePath =
+                    Path.Combine(uploadsFolder, fileName);
+
+                using (var stream = new FileStream(
+                    filePath,
+                    FileMode.Create))
+                {
+                    await ImagineFisier.CopyToAsync(stream);
+                }
+
+                Reteta.ImagineUrl =
+                    "/uploads/retete/" + fileName;
             }
 
             // validare pentru noile câmpuri

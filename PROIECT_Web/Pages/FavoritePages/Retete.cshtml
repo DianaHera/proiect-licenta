@@ -1,36 +1,67 @@
 ﻿@page
 @model FoodWorld.Pages.FavoritePages.ReteteModel
+
 @{
-    ViewData["Title"] = "Retete Favorite";
+    ViewData["Title"] = "Rețete Favorite";
     Layout = "~/Pages/Shared/_Layout.cshtml";
 }
 
-<h1 class="mb-4">Rețetele mele favorite</h1>
+<div class="recipe-hero">
+    <h1>⭐ Rețetele mele favorite</h1>
+    <p>Toate rețetele salvate într-un singur loc.</p>
+</div>
 
 @if (Model.Retete.Any())
 {
-    <div class="row">
+    <div class="row g-4">
+
         @foreach (var reteta in Model.Retete)
         {
-            <div class="col-md-4 mb-4">
-                <a asp-page="/Retete/Details" asp-route-id="@reteta.Id" class="text-decoration-none text-dark">
-                    <div class="card card-lectie shadow-sm">
-                        <div class="card-body">
-                            <h5 class="card-title">@reteta.Titlu</h5>
-                            <p class="card-text text-truncate" style="max-height: 6rem; overflow: hidden;">
-                                Ingrediente: @reteta.Ingrediente
-                            </p>
+            <div class="col-lg-4 col-md-6">
+
+                <a asp-page="/Retete/Details"
+                   asp-route-id="@reteta.Id"
+                   class="recipe-card-link">
+
+                    <div class="recipe-card">
+
+
+                        <span class="recipe-badge">
+                            ⭐ Favorită
+                        </span>
+
+                        <div class="recipe-card-title">
+                            @reteta.Titlu
                         </div>
-                        <div class="card-footer text-muted">
-                            Publicat la: @reteta.DataPublicare.ToString("dd MMMM yyyy")
+
+                        <div class="recipe-card-description">
+                            @(reteta.Ingrediente.Length > 120
+                                ? reteta.Ingrediente.Substring(0, 120) + "..."
+                                : reteta.Ingrediente)
                         </div>
+
+                        <div class="recipe-card-footer">
+                            <span>
+                                📅 @reteta.DataPublicare.ToString("dd MMM yyyy")
+                            </span>
+
+                            <span>
+                                Vezi →
+                            </span>
+                        </div>
+
                     </div>
+
                 </a>
+
             </div>
         }
+
     </div>
 }
 else
 {
-    <p class="text-muted">Nu sunt favorite.</p>
+    <div class="alert alert-light text-center shadow-sm rounded-4 p-5">
+        <h4>⭐ Nu ai încă rețete favorite.</h4>
+    </div>
 }
